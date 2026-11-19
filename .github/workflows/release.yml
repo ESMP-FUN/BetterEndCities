@@ -15,14 +15,14 @@ jobs:
 
       # The Paper 26 API is Java 25. JDK 21 is only read by the shrinking step,
       # because JDK 25 ships without the module files it needs.
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
             21
             25
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v5
 
       # One jar for every supported server (26.1 and newer).
       - name: Build
@@ -40,3 +40,44 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" build/libs/BetterEndCities-*.jar --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # Add new Minecraft versions to MC_VERSIONS.
+      - name: Upload to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          PROJECT_ID: QsWiy0Ar
+          LOADERS: paper purpur folia
+          MC_VERSIONS: 26.1 26.1.1 26.1.2 26.2 26.3
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          case "$VERSION" in
+            *alpha*) TYPE=alpha ;;
+            *beta*|*rc*) TYPE=beta ;;
+            *) TYPE=release ;;
+          esac
+          upload() {
+            python3 - "$1" "$2" "$3" > data.json <<'PY'
+          import json, os, sys
+          print(json.dumps({
+              "project_id": os.environ["PROJECT_ID"],
+              "version_number": sys.argv[1],
+              "name": sys.argv[2],
+              "version_type": os.environ["TYPE"],
+              "changelog": open("RELEASE_NOTES.md").read(),
+              "loaders": sys.argv[3].split(),
+              "game_versions": os.environ["MC_VERSIONS"].split(),
+              "dependencies": [],
+              "featured": True,
+              "status": "listed",
+              "file_parts": ["jar"],
+              "primary_file": "jar",
+          }))
+          PY
+            curl --fail-with-body -sS -X POST https://api.modrinth.com/v2/version \
+              -H "Authorization: $MODRINTH_TOKEN" \
+              -H "User-Agent: ESMP-FUN/BetterEndCities release workflow" \
+              -F "data=<data.json;type=application/json" \
+              -F "jar=@$4;type=application/java-archive"
+          }
+          export TYPE
+          upload "$VERSION" "Better End Cities $VERSION" "$LOADERS" "build/libs/BetterEndCities-$VERSION.jar"
