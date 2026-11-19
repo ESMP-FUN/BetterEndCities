@@ -128,9 +128,10 @@ metrics:
   error-reporting: true
 
 setup:
-  # Set to true once the /betterend setup tour is finished or skipped. While
-  # it's false, ops get a one-time reminder when they join.
-  completed: false
+  # true: staff get a short hint about the /betterend setup tour when they
+  # join, at most once a week and three times in all, and never again once
+  # they have opened it. false: no hints.
+  reminder: true
 
 debug:
   # Extra console logging for a bug report. Noisy: turn it on, make the problem

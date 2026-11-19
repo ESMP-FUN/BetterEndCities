@@ -11,21 +11,11 @@ Install the jar and restart. There is no per-city setup afterwards.
 **Minecraft 26 only.** There is no 1.21 version, and this one won't start on 1.21. If you need 1.21, ask on Discord.
 {% endhint %}
 
-## Pick the right download
+## Download
 
-Get it from [GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases).
+Get `BetterEndCities-<version>.jar` from [GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases). The same jar runs on 26.1, 26.2, 26.3 and newer; on 26.3 it also protects cushions. The console names the Minecraft version it set itself up for when the server starts.
 
-| Your server | Download |
-|---|---|
-| Minecraft 26.1 or 26.2 | `BetterEndCities-<version>-mc26.jar` |
-| Minecraft 26.3 or newer | `BetterEndCities-<version>-mc263.jar` |
-
-The only difference: the 26.3 download also protects cushions, which 26.3 added.
-
-* **`-mc263` on 26.1 or 26.2** won't load, and the console says why. Swap the jar.
-* **`-mc26` on 26.3** works, without cushion protection. Swap it when convenient.
-
-The built-in update check only ever offers the download your server needs.
+Up to 0.5.1 there were two downloads, `-mc26` and `-mc263`. Either one updates itself to the single jar.
 
 ## Install
 

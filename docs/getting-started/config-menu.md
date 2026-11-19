@@ -111,20 +111,19 @@ Named, enchanted and custom items from other plugins are stored exactly. The amo
 /betterend setup
 ```
 
-Five screens, each with a short explanation and a few settings. Move with **Back**, **Next** and **Finish later**. Each step saves when you press Next, and `/betterend setup` resumes where you stopped.
+Twelve short questions, one setting each. Every answer works straight away. **Skip** leaves a setting as it is, **Back** goes to the question before, **Pause** closes the tour, and `/betterend setup` carries on from there, even after a restart. **Stop** ends it; `/betterend setup start` begins again from the top.
 
-The screens, in order:
+The questions, in order:
 
-1. **Elytra frames** - switch them on, and choose how often a player can claim
-2. **Elytra cost** - what a claim costs in items and XP levels, and the floating note
-3. **Per-player loot** - switch it on, and how long before loot comes back
-4. **Protection** - grief protection, whole city or only the ship, and whether to tell players when a break is blocked
-5. **Saved copies and resets** - saving a copy of each city, and putting blocks back
+1. **Elytra frames** - switch them on, how often a player can claim, what a claim costs in items and XP levels, and the floating note
+2. **Per-player loot** - switch it on, and how long before loot comes back
+3. **Protection** - grief protection, whole city or only the ship, and whether to tell players when a break is blocked
+4. **Saved copies and resets** - saving a copy of each city, and putting blocks back
 
-The welcome screen offers **Start the tour**, **Skip, defaults are fine**, or **Close**.
+The welcome screen offers **Start the tour**, **Skip, defaults are fine**, or **Close**. The last screen offers the menu and **Choose Cost Item**.
 
 {% hint style="info" %}
-Ops get a reminder when they join until the tour is finished or skipped.
+Ops get a short reminder when they join, at most once a week and three times in all, until they open the tour. `setup.reminder: false` in config.yml turns it off.
 {% endhint %}
 
 ***

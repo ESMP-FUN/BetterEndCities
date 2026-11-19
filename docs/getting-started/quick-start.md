@@ -51,10 +51,10 @@ Putting blocks back is off because rewriting blocks can hurt players standing in
 
 ```
 /betterend          # the settings menu
-/betterend setup    # a guided tour, five screens
+/betterend setup    # a guided tour, one question at a time
 ```
 
-Ops get a one-time reminder to run the tour when they join, until it's finished or skipped.
+Ops get a short reminder to run the tour when they join, at most once a week and three times in all, until they open it.
 
 {% content-ref url="config-menu.md" %}
 [config-menu.md](config-menu.md)

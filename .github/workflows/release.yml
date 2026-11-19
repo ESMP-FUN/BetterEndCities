@@ -13,35 +13,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # MC 26.x: Paper 26.1.2 API classes are Java 25 - the build needs a JDK 25 toolchain.
+      # The Paper 26 API is Java 25. JDK 21 is only read by the shrinking step,
+      # because JDK 25 ships without the module files it needs.
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: |
+            21
+            25
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # One jar for every supported server (26.1 and newer).
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew build "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_25_X64 }}
 
       - name: Extract changelog section
         run: |
           awk '/^## \[/{n++} n==1' CHANGELOG.md > RELEASE_NOTES.md || echo "See CHANGELOG.md" > RELEASE_NOTES.md
 
+      # Servers on a 0.5.1 or older "-mc26" or "-mc263" jar have no update track, so they take
+      # the first jar of the newest GitHub release. With one jar per release that is this one.
       - name: Create release
-        run: gh release create "$GITHUB_REF_NAME" build/libs/BetterEndCities-*-mc26.jar --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      # mc263 companion jar - built from the mc263 branch (merge main -> mc263 before tagging)
-      - name: Build and attach mc263 jar
-        run: |
-          if git fetch origin mc263 2>/dev/null; then
-            git checkout -f FETCH_HEAD
-            ./gradlew build -x test
-            gh release upload "$GITHUB_REF_NAME" build/libs/*-mc263.jar || echo "no mc263 jar produced"
-          else
-            echo "no mc263 branch - skipping"
-          fi
+        run: gh release create "$GITHUB_REF_NAME" build/libs/BetterEndCities-*.jar --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
         env:
           GH_TOKEN: ${{ github.token }}

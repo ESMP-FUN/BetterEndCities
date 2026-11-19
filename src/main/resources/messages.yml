@@ -456,123 +456,183 @@ cost-picker:
   # Sent when someone loses the betterend.admin permission while the window is open.
   no-permission: "<red>You no longer have permission to use this menu."
 
-# /betterend setup, the guided first-time tour. Titles show in dark aqua and
-# the text in grey unless you give them a colour tag.
+# /betterend setup, the guided tour: one setting per screen, and each choice
+# works straight away. Titles show in dark aqua and the text in grey unless
+# you give them a colour tag.
 setup:
-  # Sent once per visit to staff who haven't finished or skipped the tour.
+  # Sent when staff join, at most once a week and three times in all, until
+  # they open the tour.
   reminder: "{prefix}<gray>First time? Take the 2-minute <click:run_command:'/betterend setup'><hover:show_text:'<gray>Opens the guided setup'><green>[setup tour]</green></hover></click><gray>, or ignore this; the defaults already work."
-  # Sent after pressing Skip on the first page.
+  # Sent once, a week after someone stopped the tour before the end.
+  reminder-resume: "{prefix}<gray>You started the setup tour but didn't finish. <click:run_command:'/betterend setup'><hover:show_text:'<gray>Pick up where you left off'><green>[Carry on]</green></hover></click>"
+  # Sent after pressing Skip on the first screen.
   skipped: "<gray>Setup skipped, the defaults are live. /betterend reopens the menu anytime."
+  paused: "<yellow>Setup paused. <click:run_command:'/betterend setup continue'><hover:show_text:'<gray>Pick up where you left off'><gold>[Carry on]</gold></hover></click>"
+  stopped: "<gray>Setup stopped. Start it again any time with <click:run_command:'/betterend setup start'><hover:show_text:'<gray>Start the tour again'><yellow>/betterend setup start</yellow></hover></click>."
+  usage: "<red>Use <yellow>/betterend setup</yellow> to start the tour or carry on where you paused, or <yellow>/betterend setup start</yellow> to begin again."
+  missing-option: "<red>That button is missing its choice. Click it in the tour again."
+  invalid-step: "<red>That setup step doesn't exist. Start again with <yellow>/betterend setup start</yellow>."
 
-  # The first page.
+  # The first screen.
   welcome:
     title: "Better End Cities - first-time setup"
     body:
       - "Welcome! Better End Cities makes the End multiplayer-friendly:"
       - ""
-      - "• Every player earns their own elytra from each End Ship."
-      - "• Every player gets their own copy of End City loot."
-      - "• Structures are protected, snapshotted, and resettable."
+      - "- Every player earns their own elytra from each End Ship."
+      - "- Every player gets their own copy of End City loot."
+      - "- Structures are protected, saved, and can be put back."
       - ""
-      - "This tour walks through each setting in plain words."
+      - "This tour walks through the main settings in plain words."
       - "Everything already works with the defaults."
     start:
       label: "Start the tour"
-      # {steps} is how many pages the tour has.
-      tooltip: "{steps} quick screens, about 2 minutes"
+      # {steps} is how many settings the tour has.
+      tooltip: "{steps} quick questions, about 2 minutes"
     skip:
       label: "Skip, defaults are fine"
       tooltip: "Everything works out of the box; you can re-run this anytime"
     close:
       label: "Close"
-      tooltip: "Ask me again next time"
+      tooltip: "Ask me again later"
 
-  # The title of every tour page. {number} is this page, {total} how many
-  # there are, {title} the page's own title below.
-  step-title: "Setup ({number}/{total}): {title}"
+  # Shown in chat instead of the welcome screen on servers without menus.
+  intro:
+    - "<gold><bold>Welcome to the Better End Cities setup!</bold>"
+    - "<gray>We'll go through the main settings one at a time. Read what each one does, then click a choice. Nothing is forced, and you can pause or stop at any point."
+  complete:
+    - "<green><bold>All done!</bold>"
+    - "<gray>Every choice you made is already working. Change any of it later with <yellow>/betterend</yellow>."
+
+  # The title of every question screen. {number} is this question, {total}
+  # how many there are.
+  step-title: "Better End Cities setup ({number}/{total})"
+  # The same, at the top of each question in chat.
+  chat-header: "<dark_aqua><st>          </st> <gold>Setup <gray>({number}/{total})</gray></gold> <dark_aqua><st>          </st>"
+  # {value} is the setting as it is now.
+  currently: "<gray>Currently: <white>{value}"
+  state-on: "<green>On"
+  state-off: "<red>Off"
   buttons:
+    turn-on:
+      label: "Turn on"
+      tooltip: "Turn this on and go to the next question"
+    turn-off:
+      label: "Turn off"
+      tooltip: "Turn this off and go to the next question"
+    choose:
+      tooltip: "Use this and go to the next question"
     back:
       label: "Back"
-      tooltip: "Previous step (this screen's edits are not saved)"
-    next:
-      label: "Next"
-      tooltip: "Save this step and continue"
-    finish:
-      label: "Save & finish"
-      tooltip: "Save this step and finish the tour"
-    finish-later:
-      label: "Finish later"
-      tooltip: "Close the tour. /betterend setup resumes right here"
+      tooltip: "The question before"
+    skip:
+      label: "Skip"
+      tooltip: "Leave it as it is and go on"
+    pause:
+      label: "Pause"
+      tooltip: "Close the tour. /betterend setup carries on right here"
+    stop:
+      label: "Stop"
+      tooltip: "End the tour"
 
   steps:
     elytra:
-      title: "Elytra frames"
-      body:
-        - "The elytra item frame in an End Ship becomes renewable:"
-        - "a player punches it (exactly like vanilla), gets an elytra in"
-        - "their inventory, and the frame stays for the next player."
-        - ""
-        - "'Who can claim, how often' is the big choice. 'Once per"
-        - "ship' is the classic, fair default."
-      inputs:
-        enabled: "Renewable elytra frames"
-        claim-mode: "Who can claim, how often"
-    cost:
-      title: "Elytra cost"
-      body:
-        - "A claim can cost something, say 1 shulker shell or 10 XP"
-        - "levels, or be completely free (the default)."
-        - ""
-        - "0 on a slider = free. To charge a different ITEM than the"
-        - "current one, use 'Choose Cost Item' in /betterend after the"
-        - "tour: you pick it straight from your inventory there."
-      inputs:
-        # {item} is the cost item's name.
-        cost-amount: "Cost ({item}, 0 = free)"
-        cost-levels: "XP levels per claim (0 = none)"
-        text-display: "Floating hint above the frame"
+      title: "Renewable elytra frames?"
+      desc:
+        - "The elytra item frame in an End Ship becomes renewable: a player"
+        - "punches it (exactly like vanilla), gets an elytra in their"
+        - "inventory, and the frame stays for the next player."
+        - "<green>On</green> = every player can earn an elytra. <red>Off</red> = the frame behaves like vanilla."
+    claim-mode:
+      title: "Who can claim, how often?"
+      desc:
+        - "How often one player may take an elytra from a frame."
+        - "'Once per ship' is the classic, fair default."
+      options:
+        per-ship: "Once per ship"
+        per-refresh: "Again after each loot refresh"
+        global: "Once per player, total"
+    cost-amount:
+      title: "How many of the cost item does a claim take?"
+      desc:
+        - "A claim can cost something, say 1 shulker shell, or be"
+        - "completely free (the default)."
+        - "To charge a different item, use 'Choose Cost Item' at the end"
+        - "of the tour or in /betterend: you pick it from your inventory."
+      options:
+        "0": "Free"
+        "1": "1"
+        "2": "2"
+        "4": "4"
+        "8": "8"
+        "16": "16"
+    cost-levels:
+      title: "How many experience levels does a claim take?"
+      desc:
+        - "Levels are taken on top of the cost item. Free is the default."
+        - "Any other number can be set in /betterend."
+      options:
+        "0": "None"
+        "5": "5 levels"
+        "10": "10 levels"
+        "20": "20 levels"
+        "30": "30 levels"
+    text-display:
+      title: "Show a floating note above the frame?"
+      desc:
+        - "A note above the frame shows the price, or \"Punch to claim\" when"
+        - "it's free. Players can also right-click the frame to see their price."
     loot:
-      title: "Per-player loot"
-      body:
-        - "Every player gets their own private copy of each End City"
-        - "chest, so the second player to arrive doesn't find gutted"
-        - "containers."
-        - ""
-        - "The refresh window is per city: that many hours after a city"
-        - "is first looted, everyone's copies reset and the loot is"
-        - "fresh again. 0 = copies never refresh."
-      inputs:
-        enabled: "Per-player container loot"
-        refresh-hours: "Refresh window (hours, 0 = never)"
+      title: "Give every player their own loot?"
+      desc:
+        - "Every player gets their own private copy of each End City chest,"
+        - "so the second player to arrive doesn't find gutted containers."
+        - "<green>On</green> = everyone's own loot. <red>Off</red> = city chests behave like vanilla."
+    refresh-hours:
+      title: "When does a city's loot come back?"
+      desc:
+        - "Each city counts down on its own, from when it is first looted."
+        - "After that, everyone's copies reset and the loot is fresh again."
+        - "Never = each player loots each chest once."
+      options:
+        "0": "Never"
+        "6": "After 6 hours"
+        "12": "After 12 hours"
+        "24": "After 1 day"
+        "48": "After 2 days"
+        "168": "After a week"
     protection:
-      title: "Protection"
-      body:
-        - "Keeps End City structures grief-free: blocks inside the"
-        - "generated towers, bridges and the ship can't be broken or"
-        - "built over. The empty void between them stays fully"
-        - "buildable, and ops can bypass with a permission."
-        - ""
-        - "'Only the ship' leaves towers and bridges open, but still"
-        - "guards the ship and the city's loot chests."
-      inputs:
-        enabled: "Grief protection"
-        scope: "What is protected"
-        notify-denied: "Tell players when a break is denied"
-    snapshots:
-      title: "Snapshots & resets"
-      body:
-        - "A snapshot is a saved copy of a city's blocks, taken when"
-        - "the city is discovered. '/betterend reset <id>' restores it"
-        - "any time."
-        - ""
-        - "Auto-restore additionally rebuilds the city on every loot"
-        - "refresh. Nice for a truly renewable End, but it rewrites"
-        - "blocks while players may be inside, so it ships off."
-      inputs:
-        auto-capture: "Snapshot each city on discovery"
-        auto-reset-on-refresh: "Auto-restore blocks on loot refresh"
+      title: "Protect End Cities from griefing?"
+      desc:
+        - "Blocks inside the towers, bridges and the ship can't be broken or"
+        - "built over. The empty space between them stays free to build in,"
+        - "and staff with betterend.bypass.protection are never stopped."
+    scope:
+      title: "What is protected?"
+      desc:
+        - "'Only the ship' leaves towers and bridges open, but still guards"
+        - "the ship and the city's loot chests."
+      options:
+        whole-city: "The whole city"
+        ship-only: "Only the ship and the city's chests"
+    notify-denied:
+      title: "Tell players when a break or build is stopped?"
+      desc:
+        - "A short note just above their hotbar says why."
+    auto-capture:
+      title: "Save a copy of each city when it's found?"
+      desc:
+        - "A saved copy lets '/betterend reset <id>' put a city's blocks back"
+        - "any time, undoing griefing."
+    auto-reset-on-refresh:
+      title: "Put a city's blocks back every time its loot comes back?"
+      desc:
+        - "Nice for a truly renewable End, but it rewrites blocks while"
+        - "players may be inside, and anything built there is erased."
+        - "Turn it on if cities are only for farming; leave it off if players"
+        - "build bases in them."
 
-  # The last page.
+  # The last screen.
   finish:
     title: "Setup complete"
     # {mode} is the chosen "Who can claim" setting, {cost} one of the two cost
@@ -580,9 +640,9 @@ setup:
     body:
       - "That's everything, Better End Cities is live:"
       - ""
-      - "• Elytra: {mode}"
-      - "• {cost}"
-      - "• Loot refresh: every {hours}h (per city)"
+      - "- Elytra: {mode}"
+      - "- {cost}"
+      - "- Loot refresh: every {hours}h (per city)"
       - ""
       - "Change any of it later with /betterend."
     cost-free: "Claims are free"

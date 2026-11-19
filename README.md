@@ -27,7 +27,7 @@ Other elytra plugins swap the ship's item frame for a vault block, then make you
 
 ## Quick start
 
-1. Put the jar in `plugins/`: `-mc26` for Minecraft 26.1 or 26.2, `-mc263` for 26.3 or newer.
+1. Put the jar in `plugins/`. One jar runs on Minecraft 26.1 and newer.
 2. Restart. Everything is on by default.
 3. Optional: run `/betterend setup` for the guided tour, or `/betterend` for the menu.
 

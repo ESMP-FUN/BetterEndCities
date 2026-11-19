@@ -208,10 +208,10 @@ A downloaded update is installed on the next restart, never while the server run
 
 ```yaml
 setup:
-  completed: false
+  reminder: true
 ```
 
-Set to `true` once the `/betterend setup` tour is finished or skipped. While it's `false`, ops get a one-time reminder when they join.
+`true`: ops get a short hint about the `/betterend setup` tour when they join, at most once a week and three times in all, and never again once they have opened it. `false`: no hints. How far each op got in the tour is kept in `setup-state.yml`, next to config.yml.
 
 ***
 

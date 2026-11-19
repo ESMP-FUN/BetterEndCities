@@ -40,11 +40,7 @@ With `protection.dragon-head-takeable: true`, a player can break the ship's drag
 
 ## Cushions (Minecraft 26.3)
 
-Cushions aren't blocks, so they need the **`-mc263` download**. With it, a cushion can't be placed in a protected city, taken, blown up or knocked off by a mob. Placing follows `protection.block-place`. Cushions the game removes itself, such as one whose support block is gone, are left alone.
-
-{% hint style="info" %}
-The `-mc26` download doesn't protect cushions. On 26.3, use `-mc263`.
-{% endhint %}
+Cushions aren't blocks, so they get their own protection, switched on by itself on 26.3 and newer. A cushion can't be placed in a protected city, taken, blown up or knocked off by a mob. Placing follows `protection.block-place`. Cushions the game removes itself, such as one whose support block is gone, are left alone.
 
 ***
 

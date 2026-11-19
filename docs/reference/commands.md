@@ -38,7 +38,7 @@ Opens the [settings menu](../getting-started/config-menu.md). In game only.
 
 ### `/betterend setup`
 
-Starts the [setup tour](../getting-started/config-menu.md#the-setup-tour): five screens, saving as you go. In game only.
+Starts the [setup tour](../getting-started/config-menu.md#the-setup-tour), or carries on where it was paused. `/betterend setup start` begins again from the top. In game only.
 
 ### `/betterend list`
 

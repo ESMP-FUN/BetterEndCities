@@ -13,7 +13,7 @@ The server runs Java 24 or older. Install Java 25 or newer, and check with `java
 The plugin is for Minecraft 26 only. See [Installation](getting-started/installation.md#requirements).
 
 **It won't load on 26.1 or 26.2**
-You have the `-mc263` download. Use `-mc26`. See [Pick the right download](getting-started/installation.md#pick-the-right-download).
+You have the 0.5.1 or older `-mc263` download. Use the newest jar from [Releases](https://github.com/ESMP-FUN/BetterEndCities/releases), which runs on every version.
 
 **Nothing in the log at all**
 Put the jar directly in `plugins/`, not in a folder inside it, and use the jar from [Releases](https://github.com/ESMP-FUN/BetterEndCities/releases).
@@ -85,7 +85,7 @@ Intended: only the towers, bridges and ship are protected. If trim just outside 
 Set `protection.block-explosions: true`.
 
 **Cushions can be placed or taken in a city (26.3)**
-You're running the `-mc26` download. Swap to `-mc263` and restart.
+You're running the 0.5.1 or older `-mc26` download. Update to the newest jar and restart.
 
 ***
 
