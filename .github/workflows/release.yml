@@ -22,7 +22,7 @@ jobs:
             21
             25
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       # One jar for every supported server (26.1 and newer).
       - name: Build
