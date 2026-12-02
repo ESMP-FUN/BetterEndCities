@@ -6,6 +6,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [0.6.0] - Unreleased
 ### Changed
+- **Smaller download** (12.4 MB down to 2.1 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
 - **One download for every version.** The same jar runs on Minecraft 26.1, 26.2 and 26.3, and protects cushions on 26.3. The `-mc26` and `-mc263` jars update themselves to it.
 - **The setup tour asks one question at a time.** Every answer works straight away. It can go back, pause and carry on later (even after a restart), or stop. The join reminder now shows at most once a week and three times in all, and `setup.reminder: false` turns it off.
 

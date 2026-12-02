@@ -79,10 +79,12 @@ project(":common") {
         "implementation"("org.jetbrains.kotlin:kotlin-stdlib")
         "implementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
 
-        // SQLite must not be relocated: its native library loading breaks.
-        "implementation"("org.xerial:sqlite-jdbc:3.47.1.0")
+        // Every Paper and Spigot server ships both drivers, and the plugin class loader asks
+        // the server for any class the jar lacks, so Hikari finds them there. Compiled against
+        // what Paper 26.1.2, the oldest supported server, ships.
+        "compileOnly"("org.xerial:sqlite-jdbc:3.49.1.0")
+        "compileOnly"("com.mysql:mysql-connector-j:9.2.0")
         "implementation"("com.zaxxer:HikariCP:6.2.1")
-        "implementation"("com.mysql:mysql-connector-j:9.1.0")
 
         "implementation"("com.github.darkstarworks.PluginPulse:pluginpulse-core:v0.8.0")
 
@@ -106,6 +108,7 @@ project(":common") {
 // shared code can never name a type only newer servers have; the newer jar fills in the rest.
 val proguardApiOldest: Configuration = configurations.create("proguardApiOldest")
 val proguardApiNewer: Configuration = configurations.create("proguardApiNewer") { isTransitive = false }
+val proguardLibraries: Configuration = configurations.create("proguardLibraries") { isTransitive = false }
 
 dependencies {
     implementation(project(":common"))
@@ -114,6 +117,8 @@ dependencies {
 
     proguardApiOldest("io.papermc.paper:paper-api:$paper261")
     proguardApiNewer("io.papermc.paper:paper-api:$paper263")
+    proguardLibraries("org.xerial:sqlite-jdbc:3.49.1.0")
+    proguardLibraries("com.mysql:mysql-connector-j:9.2.0")
 }
 
 tasks {
@@ -128,10 +133,9 @@ tasks {
         relocate("io.github.darkstarworks.pluginpulse", "com.esmpfun.betterend.pluginpulse")
         // Not gson: FastStats uses the copy Paper ships.
         relocate("dev.faststats", "com.esmpfun.betterend.faststats")
-        // Not org.sqlite (native loading) or the MySQL driver (loaded by class name).
         mergeServiceFiles()
 
-        // The MySQL jar is signed; its signatures would fail once shaded.
+        // Signature files of a shaded signed jar no longer match and fail the load.
         exclude("META-INF/*.SF")
         exclude("META-INF/*.DSA")
         exclude("META-INF/*.RSA")
@@ -139,11 +143,6 @@ tasks {
         exclude("module-info.class")
         exclude("META-INF/versions/*/module-info.class")
         exclude("META-INF/maven/**")
-
-        exclude("org/sqlite/native/FreeBSD/**")
-        exclude("org/sqlite/native/Linux-Android/**")
-        exclude("org/sqlite/native/Linux-Musl/**")
-        exclude("org/sqlite/native/Mac/**")
     }
     jar {
         enabled = false
@@ -166,6 +165,7 @@ val proguardJar = tasks.register<ProGuardTask>("proguardJar") {
         .forEach { m -> libraryjars(jmods.map { it.file("$m.jmod") }) }
     libraryjars(proguardApiOldest)
     libraryjars(proguardApiNewer)
+    libraryjars(proguardLibraries)
 }
 
 tasks.assemble { dependsOn(proguardJar) }

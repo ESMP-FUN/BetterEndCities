@@ -25,8 +25,6 @@
 # Libraries that find their own parts by reflection, ServiceLoader, JNI or field
 # updaters. Kept whole so the database, update checks and metrics behave exactly
 # as they were written.
--keep class org.sqlite.** { *; }
--keep class com.mysql.** { *; }
 -keep class com.esmpfun.betterend.hikari.** { *; }
 -keep class com.esmpfun.betterend.pluginpulse.** { *; }
 -keep class com.esmpfun.betterend.faststats.** { *; }
