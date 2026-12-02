@@ -18,6 +18,12 @@ database:
     database: betterend
     username: root
     password: ""
+    # Whether the connection to MySQL is encrypted, so nobody in between can read
+    # the password or the data.
+    #   if-possible - encrypted when your MySQL server offers it (most do).
+    #   always      - refuse to connect without encryption.
+    #   off         - never encrypted. Only for a MySQL server on this same machine.
+    ssl: if-possible
 
 discovery:
   # Register End Cities as players travel near them. A city works as soon as

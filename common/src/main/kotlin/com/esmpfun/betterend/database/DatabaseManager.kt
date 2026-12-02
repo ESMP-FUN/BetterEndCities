@@ -65,8 +65,18 @@ class DatabaseManager(private val plugin: BetterEnd) {
         val database = config.getString("database.mysql.database", "betterend")!!
         val username = config.getString("database.mysql.username", "root")!!
         val password = config.getString("database.mysql.password", "")!!
+        val ssl = when (config.getString("database.mysql.ssl", "if-possible")!!.trim().lowercase()) {
+            "always" -> "sslMode=REQUIRED"
+            // MySQL 8 sends its key for the password only on request when nothing is encrypted.
+            "off" -> "sslMode=DISABLED&allowPublicKeyRetrieval=true"
+            "if-possible" -> "sslMode=PREFERRED"
+            else -> {
+                plugin.logger.warning("database.mysql.ssl in config.yml must be if-possible, always or off. Using if-possible.")
+                "sslMode=PREFERRED"
+            }
+        }
         return HikariDataSource(HikariConfig().apply {
-            jdbcUrl = "jdbc:mysql://$host:$port/$database?useSSL=false&serverTimezone=UTC"
+            jdbcUrl = "jdbc:mysql://$host:$port/$database?$ssl&serverTimezone=UTC"
             driverClassName = "com.mysql.cj.jdbc.Driver"
             this.username = username
             this.password = password
