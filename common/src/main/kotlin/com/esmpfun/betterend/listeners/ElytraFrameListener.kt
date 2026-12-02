@@ -38,11 +38,15 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
         private fun displayTag(plugin: BetterEnd) = NamespacedKey(plugin, "elytra_frame_text")
 
         private fun hintText(plugin: BetterEnd): Component {
+            val price = basePriceText(plugin) ?: return plugin.messages.get("elytra.hint-free")
+            return plugin.messages.get("elytra.hint-cost", "price" to price)
+        }
+
+        /** A first claim's price, items and levels together, or null when it's free. */
+        fun basePriceText(plugin: BetterEnd): Component? {
             val cost = plugin.elytraClaimManager.costStack()
             val levels = plugin.config.getInt("elytra.cost.levels", 0)
-            val price = priceText(plugin, levels, cost, cost?.amount ?: 0)
-                ?: return plugin.messages.get("elytra.hint-free")
-            return plugin.messages.get("elytra.hint-cost", "price" to price)
+            return priceText(plugin, levels, cost, cost?.amount ?: 0)
         }
 
         // "20 levels and 10 x Netherite Scrap", or null when it's free.
@@ -72,7 +76,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
                         when {
                             !wantHint -> hints.forEach { it.remove() }
                             hints.isEmpty() -> spawnHintIfMissing(plugin, frame)
-                            else -> hints.forEach { it.text(hintText(plugin)) }
+                            else -> hints.forEach { showHint(plugin, it) }
                         }
                     })
                 }
@@ -82,7 +86,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
                 if (world.environment != World.Environment.THE_END) continue
                 for (display in world.getEntitiesByClass(TextDisplay::class.java)) {
                     if (!display.persistentDataContainer.has(dTag, PersistentDataType.BYTE)) continue
-                    if (wantHint) display.text(hintText(plugin)) else display.remove()
+                    if (wantHint) showHint(plugin, display) else display.remove()
                 }
                 if (!wantHint) continue
                 for (frame in world.getEntitiesByClass(ItemFrame::class.java)) {
@@ -99,13 +103,23 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
             val existing = world.getNearbyEntitiesByType(TextDisplay::class.java, loc, 1.5) {
                 it.persistentDataContainer.has(dTag, PersistentDataType.BYTE)
             }
-            if (existing.isNotEmpty()) return
+            if (existing.isNotEmpty()) {
+                existing.forEach { showHint(plugin, it) }
+                return
+            }
             world.spawn(loc, TextDisplay::class.java) { display ->
-                display.text(hintText(plugin))
+                showHint(plugin, display)
                 display.billboard = Display.Billboard.CENTER
                 display.isSeeThrough = false
                 display.persistentDataContainer.set(dTag, PersistentDataType.BYTE, 1)
             }
+        }
+
+        // The ship's treasure room is three blocks wide; a narrower line wraps the note
+        // instead of letting it run into the walls.
+        private fun showHint(plugin: BetterEnd, display: TextDisplay) {
+            display.text(hintText(plugin))
+            display.lineWidth = 90
         }
 
         private fun hintLocation(frame: ItemFrame): Location =

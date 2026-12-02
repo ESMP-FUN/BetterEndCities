@@ -17,6 +17,7 @@ import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickCallback
 import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import org.bukkit.entity.Player
 
 /** The `/betterend` settings dialogs. Saves write config.yml, which every feature reads live. */
@@ -65,9 +66,31 @@ object BeDialogs {
     fun title(plugin: BetterEnd, key: String, vararg values: Pair<String, Any?>): Component =
         plugin.messages.get(key, *values).colorIfAbsent(NamedTextColor.DARK_AQUA)
 
-    /** Dialog body lines, grey unless the message sets a colour. */
-    fun body(plugin: BetterEnd, key: String, vararg values: Pair<String, Any?>): List<DialogBody> =
-        plugin.messages.lines(key, *values).map { DialogBody.plainMessage(it.colorIfAbsent(NamedTextColor.GRAY)) }
+    private const val BODY_WIDTH = 300
+
+    /** Dialog body paragraphs, grey unless the message sets a colour. */
+    fun body(plugin: BetterEnd, key: String, vararg values: Pair<String, Any?>): List<DialogBody> {
+        val lines = plugin.messages.lines(key, *values)
+        val plain = lines.map { PlainTextComponentSerializer.plainText().serialize(it) }
+        return paragraphs(plain).map { group ->
+            val text = Component.text()
+            group.forEachIndexed { i, line -> if (i > 0) text.append(Component.space()); text.append(lines[line]) }
+            DialogBody.plainMessage(text.build().colorIfAbsent(NamedTextColor.GRAY), BODY_WIDTH)
+        }
+    }
+
+    // The message files wrap long sentences by hand for chat. In a dialog each piece would
+    // become its own spaced-out block, so a line that carries on a sentence joins the one before.
+    internal fun paragraphs(plain: List<String>): List<List<Int>> {
+        val out = mutableListOf<MutableList<Int>>()
+        plain.forEachIndexed { i, line ->
+            val prev = out.lastOrNull()?.let { plain[it.last()] }
+            val carriesOn = !prev.isNullOrBlank() && line.isNotBlank() && !line.startsWith("- ") &&
+                (line.first().isLowerCase() || line.first() == '(' || prev.trimEnd().endsWith(','))
+            if (carriesOn) out.last() += i else out += mutableListOf(i)
+        }
+        return out
+    }
 
     /** A settings page with Back, Save, Save & Close and Close; [onSave] runs for both saves. */
     fun showSettings(
@@ -136,11 +159,12 @@ object BeDialogs {
         label: Component,
         color: NamedTextColor,
         tooltip: Component,
+        width: Int = 120,
         onClick: ((DialogResponseView) -> Unit)?,
     ): ActionButton {
         val b = ActionButton.builder(label.colorIfAbsent(color))
             .tooltip(tooltip)
-            .width(120)
+            .width(width)
         if (onClick != null) {
             b.action(
                 DialogAction.customClick(
@@ -159,9 +183,10 @@ object BeDialogs {
         key: String,
         color: NamedTextColor,
         vararg values: Pair<String, Any?>,
+        width: Int = 120,
         onClick: ((DialogResponseView) -> Unit)?,
     ): ActionButton =
-        button(plugin.messages.get("$key.label", *values), color, plugin.messages.get("$key.tooltip", *values), onClick)
+        button(plugin.messages.get("$key.label", *values), color, plugin.messages.get("$key.tooltip", *values), width, onClick)
 
     /** With after-action NONE a button without an action does nothing, so exits close explicitly. */
     fun closeButton(plugin: BetterEnd, player: Player, key: String): ActionButton =
@@ -172,7 +197,6 @@ object BeDialogs {
     fun openMainMenu(plugin: BetterEnd, player: Player) {
         val m = plugin.messages
         val cities = plugin.cityManager.all().size
-        val cost = plugin.elytraClaimManager.costStack()
 
         fun page(key: String, color: NamedTextColor, open: (BetterEnd, Player) -> Unit) =
             button(plugin, "menu.main.buttons.$key", color) { _ ->
@@ -195,8 +219,7 @@ object BeDialogs {
         val close = closeButton(plugin, player, "menu.main.buttons.close")
 
         val cityCount = if (cities == 1) m.get("menu.main.cities-one") else m.get("menu.main.cities", "count" to cities)
-        val costLine = if (cost == null) m.get("menu.main.cost-free")
-        else m.get("menu.main.cost", "amount" to cost.amount, "item" to itemName(cost))
+        val costLine = costLine(plugin, "menu.main")
 
         val base = DialogBase.builder(title(plugin, "menu.main.title"))
             .body(body(plugin, "menu.main.body", "cities" to cityCount, "mode" to m.get("claim-modes.${plugin.elytraClaimManager.mode().key}"), "cost" to costLine))
@@ -210,6 +233,12 @@ object BeDialogs {
                 .type(DialogType.multiAction(listOf(elytra, costItem, loot, protection, discovery, storage, updates, setup), close, 2))
         }
         player.showDialog(dialog)
+    }
+
+    /** The `cost-free` or `price` line under [prefix], naming items and levels alike. */
+    fun costLine(plugin: BetterEnd, prefix: String): Component {
+        val price = ElytraFrameListener.basePriceText(plugin) ?: return plugin.messages.get("$prefix.cost-free")
+        return plugin.messages.get("$prefix.price", "price" to price)
     }
 
     /** "shulker shell" for the cost item's type. */

@@ -22,6 +22,8 @@ class SetupTourDialog(
 ) : SetupTour {
 
     private val messages = plugin.messages
+    // The longer choices are cut off at the usual 120.
+    private val BUTTON_WIDTH = 200
     private val mm = MiniMessage.miniMessage()
 
     override fun intro(player: Player) {
@@ -56,7 +58,7 @@ class SetupTourDialog(
                 buttons += button(player, "setup.buttons.turn-off", NamedTextColor.RED) { controller.applyToggle(step.configPath, false); next(player) }
             }
             is SetupStep.Choice -> step.options.forEach { opt ->
-                buttons += BeDialogs.button(messages.get(opt.labelKey), NamedTextColor.AQUA, messages.get("setup.buttons.choose.tooltip")) { _ ->
+                buttons += BeDialogs.button(messages.get(opt.labelKey), NamedTextColor.AQUA, messages.get("setup.buttons.choose.tooltip"), BUTTON_WIDTH) { _ ->
                     onPlayer(player) { controller.applyChoice(step.configPath, opt.value); next(player) }
                 }
             }
@@ -80,7 +82,6 @@ class SetupTourDialog(
 
     override fun complete(player: Player) {
         controller.markComplete()
-        val cost = plugin.elytraClaimManager.costStack()
         val menu = button(player, "setup.finish.menu", NamedTextColor.GREEN) { BeDialogs.openMainMenu(plugin, player) }
         val pickItem = button(player, "setup.finish.cost-item", NamedTextColor.GOLD) {
             player.closeDialog()
@@ -88,13 +89,15 @@ class SetupTourDialog(
         }
         val close = BeDialogs.closeButton(plugin, player, "setup.finish.done")
 
-        val costLine = if (cost == null) messages.get("setup.finish.cost-free")
-        else messages.get("setup.finish.cost", "amount" to cost.amount, "item" to BeDialogs.itemName(cost))
+        val hours = plugin.config.getInt("loot.refresh-hours", 12)
+        val refresh = if (hours <= 0) messages.get("setup.finish.refresh-never")
+        else messages.get("setup.finish.refresh-every", "hours" to hours)
         val body = BeDialogs.body(
             plugin, "setup.finish.body",
             "mode" to messages.get("claim-modes.${plugin.elytraClaimManager.mode().key}"),
-            "cost" to costLine,
-            "hours" to plugin.config.getInt("loot.refresh-hours", 12),
+            "cost" to BeDialogs.costLine(plugin, "setup.finish"),
+            "hours" to hours,
+            "refresh" to refresh,
         )
         show(player, BeDialogs.title(plugin, "setup.finish.title"), body, listOf(menu, pickItem), close, 2)
     }
@@ -110,7 +113,7 @@ class SetupTourDialog(
     }
 
     private fun button(player: Player, key: String, color: NamedTextColor, vararg values: Pair<String, Any?>, action: () -> Unit): ActionButton =
-        BeDialogs.button(plugin, key, color, *values) { _ -> onPlayer(player, action) }
+        BeDialogs.button(plugin, key, color, *values, width = BUTTON_WIDTH) { _ -> onPlayer(player, action) }
 
     private fun show(player: Player, title: Component, body: List<DialogBody>, buttons: List<ActionButton>, exit: ActionButton, columns: Int) {
         val base = DialogBase.builder(title)

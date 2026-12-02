@@ -242,8 +242,9 @@ menu:
     # {count} is how many cities are registered.
     cities: "{count} End Cities registered"
     cost-free: "Claims are currently free."
-    # {amount} and {item} are the number and name of the cost item.
-    cost: "A claim currently costs {amount} x {item}."
+    # {price} is the whole price, items and levels, for example "20 levels and
+    # 4 x Shulker Shell".
+    price: "A claim currently costs {price}<gray>."
     buttons:
       elytra:
         label: "Elytra Frames"
@@ -445,14 +446,15 @@ cost-picker:
   back:
     name: "<yellow>Back"
     lore:
-      - "<gray>Back to the Elytra settings (item not saved)"
+      - "<gray>Back to the Elytra settings."
+      - "<gray>The item is not saved."
   close:
     name: "<red>Close"
   # Sent after saving. {item} is the item's name.
   saved: "<green>Cost item saved: {item}"
   # Sent after saving an item that the anti-dupe plugin marks with its owner,
   # which would stop anyone paying with it. {material} is the item type.
-  anti-dupe-warning: "<red>Warning: AntiDupePro tracks {material}. Every player's copy is marked as theirs, so it won't count as this cost item and nobody could pay. Pick an item AntiDupePro doesn't track."
+  anti-dupe-warning: "<red>Warning: Better Anti-Dupe tracks {material}. Every player's copy is marked as theirs, so it won't count as this cost item and nobody could pay. Pick an item Better Anti-Dupe doesn't track."
   # Sent when someone loses the betterend.admin permission while the window is open.
   no-permission: "<red>You no longer have permission to use this menu."
 
@@ -636,18 +638,21 @@ setup:
   finish:
     title: "Setup complete"
     # {mode} is the chosen "Who can claim" setting, {cost} one of the two cost
-    # lines below, {hours} the loot refresh window in hours.
+    # lines below, {refresh} one of the two refresh lines below.
     body:
       - "That's everything, Better End Cities is live:"
       - ""
       - "- Elytra: {mode}"
       - "- {cost}"
-      - "- Loot refresh: every {hours}h (per city)"
+      - "- Loot comes back: {refresh}"
       - ""
       - "Change any of it later with /betterend."
     cost-free: "Claims are free"
-    # {amount} and {item} are the number and name of the cost item.
-    cost: "A claim costs {amount} x {item}"
+    # {price} is the whole price, items and levels.
+    price: "A claim costs {price}"
+    refresh-never: "never, each player loots each chest once"
+    # {hours} is the loot refresh window in hours.
+    refresh-every: "after {hours} hours, each city on its own"
     menu:
       label: "Open the menu"
       tooltip: "Everything from the tour lives in /betterend"

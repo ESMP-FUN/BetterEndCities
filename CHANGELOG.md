@@ -9,6 +9,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **One download for every version.** The same jar runs on Minecraft 26.1, 26.2 and 26.3, and protects cushions on 26.3. The `-mc26` and `-mc263` jars update themselves to it.
 - **The setup tour asks one question at a time.** Every answer works straight away. It can go back, pause and carry on later (even after a restart), or stop. The join reminder now shows at most once a week and three times in all, and `setup.reminder: false` turns it off.
 
+### Fixed
+- **A price set without picking an item now charges it.** The menu and the tour showed a shulker shell as the cost item, but claims stayed free until an item was picked. If you set a Cost and never picked an item, claims now cost that many shulker shells.
+- **Runs on Folia.** The plugin was never marked as Folia-ready, so Folia refused to load it.
+- **The menu and the tour's last window name the whole price**, experience levels included. A levels-only price used to read "Claims are free".
+- **The tour's last window no longer says "every 0h"** when loot never comes back.
+- **The price note above the frame fits the ship's treasure room.** It wraps onto two lines instead of running into the walls.
+- **Menu and tour text reads as whole paragraphs** instead of one short block per line, and long tour buttons such as "Again after each loot refresh" are no longer cut off.
+- **The cost item warning names Better Anti-Dupe** instead of its old name. New installs only; an existing `messages.yml` keeps its text.
+
 ## [0.5.1] - 2026-10-12
 ### Fixed
 - **Elytras bought from a frame no longer get flagged as dupes.** Better Anti-Dupe is now told about each one, so its records match what the player holds. Needs Better Anti-Dupe 4.5.3 or newer; older versions are left alone.

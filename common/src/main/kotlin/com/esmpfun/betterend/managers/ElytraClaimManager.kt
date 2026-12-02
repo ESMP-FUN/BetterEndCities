@@ -149,13 +149,17 @@ class ElytraClaimManager(private val plugin: BetterEnd) {
     fun costStack(): ItemStack? {
         val amount = plugin.config.getInt("elytra.cost.amount", 0)
         if (amount <= 0) return null
-        val encoded = plugin.config.getString("elytra.cost.item", "") ?: ""
-        if (encoded.isEmpty()) return null
-        val stack = runCatching { ItemStack.deserializeBytes(Base64.getDecoder().decode(encoded)) }
-            .getOrNull() ?: return null
+        val stack = pickedItem() ?: return null
         if (stack.type.isAir) return null
         stack.amount = amount.coerceAtMost(stack.maxStackSize)
         return stack
+    }
+
+    // No item picked yet means the default shulker shell, which the menu and the tour already show.
+    private fun pickedItem(): ItemStack? {
+        val encoded = plugin.config.getString("elytra.cost.item", "") ?: ""
+        if (encoded.isEmpty()) return ItemStack(Material.SHULKER_SHELL)
+        return runCatching { ItemStack.deserializeBytes(Base64.getDecoder().decode(encoded)) }.getOrNull()
     }
 
     /** Saves one of [item]; the amount stays in `elytra.cost.amount`. */
@@ -169,13 +173,6 @@ class ElytraClaimManager(private val plugin: BetterEnd) {
     }
 
     /** One of the cost item, or a shulker shell so the picker always shows something. */
-    fun costItemOrDefault(): ItemStack {
-        costStack()?.let { return it.clone().apply { amount = 1 } }
-        val encoded = plugin.config.getString("elytra.cost.item", "") ?: ""
-        if (encoded.isNotEmpty()) {
-            runCatching { ItemStack.deserializeBytes(Base64.getDecoder().decode(encoded)) }
-                .getOrNull()?.let { return it.apply { amount = 1 } }
-        }
-        return ItemStack(Material.SHULKER_SHELL)
-    }
+    fun costItemOrDefault(): ItemStack =
+        pickedItem()?.takeUnless { it.type.isAir }?.apply { amount = 1 } ?: ItemStack(Material.SHULKER_SHELL)
 }
