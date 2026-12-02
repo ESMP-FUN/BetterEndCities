@@ -1,23 +1,22 @@
-# Installation
+# Install it
 
-Install the jar and restart. There is no per-city setup afterwards.
+Put one file on your server and restart. Every End City on the server works
+from then on, with nothing to set up for each city.
 
-## Requirements
+## Step 1 - Download
 
-* **Minecraft 26.1 or newer**, on Paper, Folia or Purpur
-* **Java 25 or newer** (Minecraft 26 needs it)
+Get `BetterEndCities-<version>.jar` from
+[GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases) or
+Modrinth. The same jar runs on Minecraft 26.1, 26.2, 26.3 and newer; on 26.3
+and newer it also protects cushions.
 
-{% hint style="warning" %}
-**Minecraft 26 only.** There is no 1.21 version, and this one won't start on 1.21. If you need 1.21, ask on Discord.
+{% hint style="info" %}
+**Had a `-mc26` or `-mc263` jar before?** Up to 0.5.1 there were two downloads.
+Either one updates itself to the single jar, or swap it by hand as in
+[Updating](#updating) below.
 {% endhint %}
 
-## Download
-
-Get `BetterEndCities-<version>.jar` from [GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases). The same jar runs on 26.1, 26.2, 26.3 and newer; on 26.3 it also protects cushions. The console names the Minecraft version it set itself up for when the server starts.
-
-Up to 0.5.1 there were two downloads, `-mc26` and `-mc263`. Either one updates itself to the single jar.
-
-## Install
+## Step 2 - Install
 
 1. Stop the server with `/stop`.
 2. Put the jar in your server's `plugins/` folder.
@@ -25,40 +24,46 @@ Up to 0.5.1 there were two downloads, `-mc26` and `-mc263`. Either one updates i
 
 ```
 [BetterEndCities] Better End Cities starting on Paper...
+[BetterEndCities] Using the support for Minecraft 26.3.
 [BetterEndCities] Database pool initialized (SQLITE)
 [BetterEndCities] Loaded 0 End Cities into cache
 [BetterEndCities] Better End Cities ready.
-[BetterEndCities] FastStats Metrics: Enabled
 ```
 
-`Loaded 0 End Cities` is normal on a first start. Cities register as players travel to them.
+The second line names the Minecraft version the plugin set itself up for.
+`Loaded 0 End Cities` is normal on a first start: cities are added as players
+travel to them.
 
-{% hint style="success" %}
-**Errors instead?** See [Troubleshooting](../troubleshooting.md).
+{% hint style="warning" %}
+**Errors instead?** See [Troubleshooting](../troubleshooting.md#the-plugin-wont-load).
 {% endhint %}
 
-The plugin creates `plugins/BetterEndCities/`:
+The plugin makes a folder for itself:
 
 ```
 plugins/BetterEndCities/
-├── config.yml       # settings (all changeable in game)
-├── database.db      # cities, claims and loot
-└── snapshots/       # a saved copy of each city
+├── config.yml        settings (all changeable in game)
+├── messages.yml      every text the plugin shows
+├── database.db       cities, elytra claims and loot
+├── setup-state.yml   how far the setup tour got
+└── snapshots/        a saved copy of each city
 ```
 
-## Check it's working
+## Step 3 - Join as an operator
 
-Run `/betterend` in game. If the settings menu opens, it's installed.
+Join the server as an operator. A few seconds later the plugin offers you the
+setup tour in chat:
 
-From the console, `/betterend list` shows the cities found so far (none on a fresh install).
+<figure><img src="../.gitbook/assets/setup-reminder.png" alt="Chat line: First time? Take the 2-minute [setup tour], or ignore this; the defaults already work."><figcaption></figcaption></figure>
+
+This hint shows at most once a week and three times in all, and never again
+once you have opened the tour. `setup.reminder: false` in `config.yml` turns it
+off.
 
 {% hint style="success" %}
-**Next:** [Quick Start](quick-start.md) shows each feature working in game.
+**In a hurry?** Every feature is already on. You can skip the tour and go
+straight to [Your first End City](first-city.md).
 {% endhint %}
-
-## Better Anti-Dupe
-
-If [Better Anti-Dupe](https://github.com/ESMP-FUN/BetterAntiDupe) is installed, it's picked up automatically. Claimed elytras are marked as the claimer's own, so they never look like copies. The cost-item picker also warns you if you pick an item Better Anti-Dupe watches.
 
 ## Updating
 
@@ -67,22 +72,17 @@ If [Better Anti-Dupe](https://github.com/ESMP-FUN/BetterAntiDupe) is installed, 
 3. Replace the old jar with the new one.
 4. Start the server.
 
-Your `config.yml` is left as it is. Settings added in a newer version aren't written into it; they run on their defaults until you change them with `/betterend`, or add them by hand from the [config.yml reference](../configuration/config.yml.md).
+Your `config.yml` is kept as it is. Settings added in a newer version run on
+their defaults until you change them in the menu, and new texts are added to
+`messages.yml` by themselves.
 
-`/betterend update` can also check for a new version and download it for the next restart. See [Commands](../reference/commands.md#betterend-update).
-
-## What's next?
-
-{% content-ref url="quick-start.md" %}
-[quick-start.md](quick-start.md)
-{% endcontent-ref %}
-
-***
+`/betterend update` can also check for a new version and download it for the
+next restart. See [Commands](../reference/commands.md#betterend-update).
 
 ## Tips
 
 {% hint style="info" %}
-**Folia** works with nothing to switch on. The console shows `starting on Folia...`.
+**Folia** works with nothing to switch on. The console says `starting on Folia...`.
 {% endhint %}
 
 {% hint style="info" %}
@@ -90,5 +90,14 @@ Your `config.yml` is left as it is. Settings added in a newer version aren't wri
 {% endhint %}
 
 {% hint style="info" %}
-**Existing worlds are fine.** Cities that were already looted still register and get protection, saved copies and fresh per-player loot. Players who took an elytra before you installed this can claim one again.
+**Existing worlds are fine.** Cities that were already looted still register
+and get protection, saved copies and fresh per-player loot. Players who took
+an elytra before you installed this can claim one again.
 {% endhint %}
+
+{% hint style="info" %}
+**Better Anti-Dupe** is picked up by itself if it is installed. Claimed
+elytras are marked as the claimer's own, so they never look like copies.
+{% endhint %}
+
+Next: [Run the setup tour](quick-start.md).

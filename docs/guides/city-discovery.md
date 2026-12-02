@@ -1,26 +1,27 @@
-# Finding Cities
+# Finding more cities
 
-End Cities register themselves when a player gets close enough for them to load. There is nothing to select or approve.
+Every End City registers itself the first time a player gets close enough for
+it to load, the same way your [first city](../getting-started/first-city.md)
+did. There is nothing to select or approve.
 
-The plugin reads each city's exact shape from the world: every tower, bridge and the ship. A looted or damaged city still registers correctly. It starts working as soon as it's found.
+The plugin reads each city's exact shape from the world: every tower, bridge
+and the ship. A looted or damaged city still registers correctly, and it starts
+working as soon as it's found.
 
-```
-[BetterEndCities] Discovered End City #1 in world_the_end (1264,0,-368)..(1329,100,-303), 14 pieces
-```
+## The settings
 
-Staff with `betterend.discovery.notify` also get a chat message they can click to teleport there.
+The top half of **Finding Cities & Resets** in `/betterend`:
 
-***
+| In the menu | In `config.yml` | Default | What it does |
+|---|---|---|---|
+| **Register new End Cities automatically** | `discovery.enabled` | on | Off: no new cities. Cities already found keep working |
+| **Also check areas already loaded at startup** | `discovery.startup-sweep` | on | Also checks the areas loaded when the server starts, which would otherwise be missed until they load again |
+| **Worlds to leave alone** | `discovery.excluded-worlds` | empty | Worlds whose cities behave exactly like vanilla |
 
-## Settings
+## Leave a world alone
 
-| Setting | Default | What it does |
-|---|---|---|
-| `discovery.enabled` | `true` | Register new cities. Off: no new cities; registered ones keep working |
-| `discovery.startup-sweep` | `true` | Also check areas already loaded when the server starts, which would otherwise be missed until they load again |
-| `discovery.excluded-worlds` | `[]` | Worlds whose cities behave like vanilla |
-
-### Leave a world alone
+Type the world names in **Worlds to leave alone**, separated by commas, for
+example `end_vanilla, resource_end`. In `config.yml`:
 
 ```yaml
 discovery:
@@ -29,10 +30,10 @@ discovery:
     - resource_end
 ```
 
-Capital letters don't matter.
+Capital letters don't matter. Cities there are never registered.
 
 {% hint style="info" %}
-Cities registered before you excluded a world keep working. Remove them:
+Cities registered before you left a world alone keep working. Remove them:
 
 ```
 /betterend list          # find the numbers
@@ -40,35 +41,29 @@ Cities registered before you excluded a world keep working. Remove them:
 ```
 {% endhint %}
 
-***
-
 ## Which cities can register
 
-* **Naturally generated cities** always register
-* **Cities from a datapack or custom world generation** register if they generate as real structures
-* **Cities built by hand or pasted from a schematic** can't, because the world has no record of them as a structure
+* **Naturally generated cities** always register.
+* **Cities from a datapack or custom world generation** register if they
+  generate as real structures.
+* **Cities built by hand or pasted from a schematic** can't, because the world
+  has no record of them as a structure.
 
-***
+## Commands
 
-## Look at your cities
-
-| Command | Shows |
+| Command | Shows or does |
 |---|---|
 | `/betterend list` | Every registered city and its number |
 | `/betterend info <id>` | Size, number of pieces, ship, saved copy, loot countdown |
-| `/betterend tp <id>` | Teleports you on top of the city's base tower |
-| `/betterend delete <id>` | Stops managing it |
+| `/betterend tp <id>` | Teleports you on top of the city's first tower |
+| `/betterend delete <id>` | Stops looking after it |
 
-Press Tab to complete city numbers.
+Press Tab to fill in city numbers.
 
 {% hint style="warning" %}
-**`delete` doesn't demolish anything.** The blocks stay, and the city is found again the next time it loads, unless you've excluded its world or turned off `discovery.enabled`.
+**`delete` doesn't demolish anything.** The blocks stay, and the city is found
+again the next time it loads, unless you've left its world alone or turned off
+**Register new End Cities automatically**.
 {% endhint %}
 
-***
-
-## What's next?
-
-{% content-ref url="../configuration/config.yml.md" %}
-[config.yml.md](../configuration/config.yml.md)
-{% endcontent-ref %}
+Next: [Settings the tour doesn't ask about](../getting-started/basic-configuration.md).

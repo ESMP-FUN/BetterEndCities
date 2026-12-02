@@ -1,104 +1,110 @@
-# Elytra Claims
+# Elytra frames and prices
 
-Punching the End Ship's elytra frame gives the player a new elytra, and the frame keeps its own for the next player.
+Punching the End Ship's elytra frame gives the player a new elytra, and the
+frame keeps its own for the next player. This page covers who can claim, what
+it costs, and how to change both.
 
-Nothing changes from the player's side: same frame, same punch. There is no vault block, key item or datapack, and the ship looks exactly like vanilla.
+## How the frame behaves
 
-***
+* Players can't break the ship's frame, and explosions, mobs and arrows can't
+  knock it down or empty it.
+* Its elytra can't be taken out and kept. A punch hands out a new one instead.
+* Right-clicking it shows the player's price instead of turning the elytra.
+* Only the frame that came with the ship works this way. **Frames players hang
+  themselves stay normal.**
 
-## What's protected
+## Claim rules
 
-* Players can't break the ship's frame
-* Explosions, mobs and arrows can't knock it down or empty it
-* Its elytra can't be taken out and kept
-* Right-clicking the frame shows the player's price instead of turning the elytra
+`elytra.claim-mode`, or **Who can claim, how often** in the menu:
 
-{% hint style="info" %}
-**Frames players hang themselves stay normal.** Only the frame that came with the ship is managed.
-{% endhint %}
+| Choice | What happens | Good for |
+|---|---|---|
+| **Once per ship** (`per-ship`) | One elytra per player from each ship | **Default.** Finding more ships still pays off |
+| **Again after each loot refresh** (`per-refresh`) | Claim again each time that city's loot comes back | Elytras players come back for |
+| **Once per player, total** (`global`) | One elytra per player, ever | Keeping elytras rare |
 
-***
-
-## Claim modes
-
-`elytra.claim-mode` sets how often a player can claim.
-
-* **`per-ship`** (default) - one elytra from each ship. A new ship means a new elytra
-* **`per-refresh`** - claim again each time that city's [loot refreshes](per-player-loot.md). Suits a short `loot.refresh-hours`
-* **`global`** - one elytra in total, across every ship
-
-{% hint style="info" %}
-Switching modes keeps existing claims. `/betterend clearclaims <id>` lets everyone claim from one ship again.
-{% endhint %}
-
-***
+Changing the rule keeps the claims already made. To let everyone claim from one
+ship again, run `/betterend clearclaims <city number>`.
 
 ## Claim cost
 
-Free by default. A claim can cost an item, XP levels, or both.
+A claim can cost an item, experience levels, or both. Free is the default.
 
-1. Run `/betterend` and open **Choose Cost Item**.
-2. Click an item in your inventory. It is kept, only copied as the cost.
-3. Press **Save & set amount**, then set **Cost** (how many of the item) and **XP levels per claim**.
+### Step 1 - Pick the item
 
-The item is stored exactly, so custom items from other plugins work: a plain diamond won't pay for a named "Elytra Voucher". The amount can't go past what the item stacks to (64 for most items, 16 for ender pearls). `0` means no item.
+The cost item is a **shulker shell** until you pick another. To change it, open
+`/betterend` and click **Choose Cost Item**. A chest window opens with the
+current cost item in the middle:
 
-```yaml
-elytra:
-  cost:
-    item: ""                  # set in game, not by hand
-    amount: 0                 # how many of the item, 0 = none
-    levels: 0                 # XP levels, 0 = none
-    double-each-claim: false
-```
+<figure><img src="../.gitbook/assets/cost-picker.png" alt="The Elytra Cost Item window with the shulker shell in the middle and its tooltip: shift-click an item in your inventory to make it the cost"><figcaption></figcaption></figure>
+
+1. **Shift-click** an item in your own inventory, the rows below. It is copied
+   as the cost; you keep it.
+2. Click **Save & set amount** (the green block). The Elytra Frames page opens.
+
+Names, enchantments and custom items from other plugins are stored exactly, so
+a plain diamond won't pay for a named "Elytra Voucher". **Reset to default**
+(the red item) puts the shulker shell back, and the barrier closes the window
+without saving.
+
+### Step 2 - Set the amount and levels
+
+On the **Elytra Frames** page:
+
+* **Cost** is how many of the item a claim takes, `0` for no item. It can't go
+  past what the item stacks to: 64 for most items, 16 for ender pearls.
+* **XP levels per claim** is taken on top of the item, `0` for none.
+
+Click **Save**. The note above every loaded frame updates straight away.
+
+If a player can't pay, nothing is taken and they are told the price.
 
 {% hint style="warning" %}
-**Don't edit `cost.item` by hand.** It holds a whole item, not a name. Use the picker.
+**Don't edit `elytra.cost.item` in `config.yml` by hand.** It holds a whole
+item in a coded form, not a name. Use **Choose Cost Item**.
 {% endhint %}
 
 ### Doubling price
 
-With `elytra.cost.double-each-claim` on, each elytra a player buys costs double the one before: 10 levels, then 20, then 40. Items double the same way. Each purchase stops counting once `loot.refresh-hours` has passed since it, so the price drops back over time. With `loot.refresh-hours: 0` purchases count forever.
-
-If a player can't pay, nothing is taken and they're told the price.
+Turn on **Price doubles with each elytra bought** (`elytra.cost.double-each-claim`)
+and each elytra a player buys costs double the one before: 10 levels, then 20,
+then 40. Items double the same way. A purchase stops counting once
+`loot.refresh-hours` has passed since it, so the price drops back over time.
+With `loot.refresh-hours: 0`, purchases count forever.
 
 ### Ideas
 
-* **Ender pearls** - something the End produces plenty of
-* **Diamond blocks** - a simple wealth check
-* **A shop voucher** - sell an "Elytra Voucher" item and let your economy plugin set the price
-* **XP levels** - no item needed; turn on doubling to slow down repeat buyers
+* **Shulker shells**, the default: players earn them in the city itself.
+* **Ender pearls**: something the End gives plenty of.
+* **A shop voucher**: sell an "Elytra Voucher" item and let your shop plugin
+  set the price.
+* **Experience levels only**: no item at all; turn on doubling to slow down
+  repeat buyers.
 
-***
+## The note and the shimmer
 
-## Floating note and shimmer
+* **Floating hint above the frame** (`elytra.text-display`, on): the price, or
+  "Punch to claim your Elytra" when it's free.
+* **Shimmer around the frame** (`elytra.frame-aura`, off): a faint shimmer of
+  particles when a player is near, so the frame gets noticed.
 
-* **`elytra.text-display`** (on) - a label above the frame: "Punch to claim" when free, otherwise the price
-* **`elytra.frame-aura`** (off) - a faint shimmer of particles around the frame when a player is near
-
-Both are only visual. Claiming works the same with them off.
-
-***
+Both only change the look. Claiming works the same with them off.
 
 ## Better Anti-Dupe
 
-With [Better Anti-Dupe](https://github.com/ESMP-FUN/BetterAntiDupe) installed, each claimed elytra is marked as the claimer's own, so it's never flagged as a copy. Nothing to set up. The cost-item picker warns you if you pick an item Better Anti-Dupe watches, because nobody could pay with it.
+With [Better Anti-Dupe](https://github.com/ESMP-FUN/BetterAntiDupe) installed,
+each claimed elytra is marked as the claimer's own, so it's never flagged as a
+copy. Nothing to set up. The cost-item window warns you if you pick an item
+Better Anti-Dupe watches, because nobody could pay with it.
 
-***
-
-## Admin commands
+## Commands
 
 | Command | What it does |
 |---|---|
 | `/betterend clearclaims <id>` | Let everyone claim from that city's ship again |
-| `/betterend info <id>` | Show whether the city has a ship |
+| `/betterend info <id>` | Shows whether the city has a ship |
 
-`clearclaims` leaves loot and blocks alone. Use it for an event, or after changing the price.
+`clearclaims` leaves loot and blocks alone. Use it for an event, or after
+changing the price.
 
-***
-
-## What's next?
-
-{% content-ref url="per-player-loot.md" %}
-[per-player-loot.md](per-player-loot.md)
-{% endcontent-ref %}
+Next: [Per-player loot](per-player-loot.md).

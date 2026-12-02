@@ -10,10 +10,13 @@ Find your problem, then try the fixes in order.
 The server runs Java 24 or older. Install Java 25 or newer, and check with `java -version` on the server machine.
 
 **`Unknown API version`, or it disables itself on a 1.21 server**
-The plugin is for Minecraft 26 only. See [Installation](getting-started/installation.md#requirements).
+The plugin is for Minecraft 26 only. See [What you need](README.md#what-you-need).
 
 **It won't load on 26.1 or 26.2**
 You have the 0.5.1 or older `-mc263` download. Use the newest jar from [Releases](https://github.com/ESMP-FUN/BetterEndCities/releases), which runs on every version.
+
+**Folia says it isn't marked as supporting Folia**
+You have 0.5.1 or older. Update to the newest jar.
 
 **Nothing in the log at all**
 Put the jar directly in `plugins/`, not in a folder inside it, and use the jar from [Releases](https://github.com/ESMP-FUN/BetterEndCities/releases).
@@ -27,7 +30,7 @@ Check these in order, then run `/betterend list`:
 1. **It hasn't loaded yet.** Stop flying and wait a moment near the city.
 2. **The world is excluded.** Check `discovery.excluded-worlds`.
 3. **Finding cities is off.** Set `discovery.enabled: true`.
-4. **It isn't a generated city.** Hand-built or pasted cities can't register. See [Finding Cities](guides/city-discovery.md#which-cities-can-register).
+4. **It isn't a generated city.** Hand-built or pasted cities can't register. See [Finding more cities](guides/city-discovery.md#which-cities-can-register).
 
 **Cities in areas loaded at startup are missed**
 Set `discovery.startup-sweep: true` (the default).
@@ -44,6 +47,9 @@ Set `discovery.startup-sweep: true` (the default).
 
 **A player can't claim again**
 That's the claim mode: `per-ship` needs another ship, `global` allows one in total, `per-refresh` waits for the city's loot to come back. `/betterend clearclaims <id>` reopens a ship.
+
+**Claims stay free although Cost is set**
+Update to 0.6.0 or newer. Older versions charged nothing until an item was picked with **Choose Cost Item**, although the menu showed a shulker shell.
 
 **The cost item isn't accepted**
 The price is one exact item, name and enchantments included. An ordinary item won't pay for a named one. Pick it again with **Choose Cost Item**, and don't edit `elytra.cost.item` by hand.

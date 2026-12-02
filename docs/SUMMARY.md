@@ -1,35 +1,33 @@
-# Table of Contents
+# Table of contents
 
-## Getting Started
+* [Better End Cities](README.md)
 
-* [Welcome](README.md)
-* [Installation](getting-started/installation.md)
-* [Quick Start](getting-started/quick-start.md)
-* [The Settings Menu](getting-started/config-menu.md)
-* [Basic Configuration](getting-started/basic-configuration.md)
+## Start here
 
-## Features
+* [Install it](getting-started/installation.md)
+* [Run the setup tour](getting-started/quick-start.md)
+* [Your first End City](getting-started/first-city.md)
 
-* [Elytra Claims](guides/elytra-claims.md)
-* [Per-Player Loot](guides/per-player-loot.md)
+## Run your cities
+
+* [What players see](guides/what-players-see.md)
+* [The settings menu](getting-started/config-menu.md)
+* [Elytra frames and prices](guides/elytra-claims.md)
+* [Per-player loot](guides/per-player-loot.md)
 * [Protection](guides/protection.md)
-* [Saved Copies and Resets](guides/snapshots-and-resets.md)
-* [Finding Cities](guides/city-discovery.md)
+* [Saved copies and resets](guides/snapshots-and-resets.md)
+* [Finding more cities](guides/city-discovery.md)
 
-## Configuration
+## Last steps
 
-* [config.yml](configuration/config.yml.md)
-* [messages.yml](configuration/messages.yml.md)
-* [Storage](configuration/storage.md)
-* [Metrics and Privacy](configuration/metrics.md)
+* [Settings the tour doesn't ask about](getting-started/basic-configuration.md)
 
 ## Reference
 
 * [Commands](reference/commands.md)
 * [Permissions](reference/permissions.md)
-
-## Troubleshooting
-
-* [Common Issues](troubleshooting.md)
-* [Performance](troubleshooting.md#performance)
-* [Reporting Bugs](troubleshooting.md#reporting-bugs)
+* [config.yml](configuration/config.yml.md)
+* [messages.yml](configuration/messages.yml.md)
+* [Storage](configuration/storage.md)
+* [Metrics and privacy](configuration/metrics.md)
+* [Troubleshooting](troubleshooting.md)

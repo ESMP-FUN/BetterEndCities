@@ -49,7 +49,7 @@ discovery:
 
 Cities registered before you excluded a world keep working. Remove them with `/betterend delete <id>`.
 
-[More: Finding Cities](../guides/city-discovery.md)
+[More: Finding more cities](../guides/city-discovery.md)
 
 ***
 
@@ -72,7 +72,7 @@ elytra:
 |---|---|---|
 | `enabled` | `true` | Renewable elytra frames, on or off |
 | `claim-mode` | `per-ship` | `per-ship`: one per player from each ship. `per-refresh`: again each time that city's loot comes back. `global`: one per player in total |
-| `cost.item` | `""` | The item a claim costs. Set it in game with **Choose Cost Item** |
+| `cost.item` | `""` | The item a claim costs. Empty means a shulker shell. Set it in game with **Choose Cost Item** |
 | `cost.amount` | `0` | How many of the item. `0` = no item |
 | `cost.levels` | `0` | XP levels a claim takes. `0` = none |
 | `cost.double-each-claim` | `false` | Each elytra a player buys costs double the one before. Each purchase stops counting after `loot.refresh-hours` |
@@ -83,7 +83,7 @@ elytra:
 `cost.item` holds a whole item, not a name. Editing it by hand won't work.
 {% endhint %}
 
-[More: Elytra Claims](../guides/elytra-claims.md)
+[More: Elytra frames and prices](../guides/elytra-claims.md)
 
 ***
 
@@ -156,7 +156,7 @@ snapshot:
 Putting blocks back can suffocate players inside and erases anything built there. Leave `auto-reset-on-refresh` off if players build bases in cities.
 {% endhint %}
 
-[More: Saved Copies and Resets](../guides/snapshots-and-resets.md)
+[More: Saved copies and resets](../guides/snapshots-and-resets.md)
 
 ***
 

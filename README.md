@@ -6,6 +6,8 @@ The first player to reach an End Ship takes *the* elytra. Everyone after them fi
 
 Other elytra plugins swap the ship's item frame for a vault block, then make you install a datapack and hand out a key item. This one leaves the frame alone. Players punch it exactly like they always have, and every player gets their own.
 
+![An End Ship's treasure room with the elytra frame and its price note](docs/.gitbook/assets/player-frame.png)
+
 ## What it does
 
 * **Renewable elytras** - punch the ship's frame for your own elytra; the frame keeps its elytra for the next player. Once per ship, once per player, or again after every loot refresh
@@ -14,7 +16,7 @@ Other elytra plugins swap the ship's item frame for a vault block, then make you
 * **Protection** - towers, bridges and the ship survive creepers, TNT, pistons and griefers, or protect only the ship. The space between towers stays buildable
 * **Putting cities back** - a copy is saved when a city is found. `/betterend reset` restores the blocks and gives everyone fresh loot, or let it happen on every refresh
 * **Automatic** - cities register themselves as players travel near them. No per-city setup
-* **Every setting in game** - `/betterend` opens a menu, `/betterend setup` walks you through it
+* **Every setting in game** - `/betterend setup` asks about the main settings one at a time, `/betterend` opens a menu with all of them
 * **Better Anti-Dupe support** - with [Better Anti-Dupe](https://github.com/ESMP-FUN/BetterAntiDupe) installed, claimed elytras are marked as the claimer's own
 
 ## Requirements
@@ -29,7 +31,14 @@ Other elytra plugins swap the ship's item frame for a vault block, then make you
 
 1. Put the jar in `plugins/`. One jar runs on Minecraft 26.1 and newer.
 2. Restart. Everything is on by default.
-3. Optional: run `/betterend setup` for the guided tour, or `/betterend` for the menu.
+3. Optional: run `/betterend setup` for the setup tour, or `/betterend` for the menu.
+
+The [guide](docs/README.md) takes you from here step by step, with pictures:
+
+* [Install it](docs/getting-started/installation.md)
+* [Run the setup tour](docs/getting-started/quick-start.md)
+* [Your first End City](docs/getting-started/first-city.md)
+* [What players see](docs/guides/what-players-see.md)
 
 ## Commands
 
@@ -57,6 +66,6 @@ Other elytra plugins swap the ship's item frame for a vault block, then make you
 
 ## Links
 
-**[Docs](docs/README.md)** | **[Discord](https://discord.gg/aWMU2JNXex)** | **[Issues](https://github.com/ESMP-FUN/BetterEndCities/issues)**
+**[Guide](docs/README.md)** | **[Discord](https://discord.gg/aWMU2JNXex)** | **[Issues](https://github.com/ESMP-FUN/BetterEndCities/issues)**
 
 Source-available, non-commercial, see [LICENSE](LICENSE). Contributions welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).

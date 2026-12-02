@@ -24,6 +24,8 @@ and you decide exactly how the elytra can be claimed.
 | Cities never come back | Put them back whenever you like |
 | Set up each city by hand | Found automatically |
 
+<img src="https://raw.githubusercontent.com/ESMP-FUN/BetterEndCities/main/docs/.gitbook/assets/player-frame.png" alt="An End Ship's treasure room: the elytra in its frame between two chests, with the note Elytra costs 4 x Shulker Shell above it" width="800" />
+
 </center>
 
 ---
@@ -38,10 +40,13 @@ and you decide exactly how the elytra can be claimed.
 Everything is switched on by default. <br>
 Cities add themselves as players travel near them.
 
-Want to change something? `/betterend` opens a menu, <br>
-or `/betterend setup` asks you one question at a time.
+Want to change something? `/betterend setup` asks you one question at a time, <br>
+and `/betterend` opens a menu with every setting.
 
-You never have to open a settings (`.yml`) file.
+<img src="https://raw.githubusercontent.com/ESMP-FUN/BetterEndCities/main/docs/.gitbook/assets/tour-claim-mode.png" alt="The setup tour asking who can claim an elytra, and how often" width="800" />
+
+You never have to open a settings (`.yml`) file. One jar runs on every Minecraft version from 26.1 up. <br>
+The [step-by-step guide](https://github.com/ESMP-FUN/BetterEndCities/blob/main/docs/README.md) walks through all of it with pictures.
 </details>
 
 ---
@@ -69,6 +74,8 @@ You never have to open a settings (`.yml`) file.
 - A copy of every city is saved the moment it's found
 - `/betterend reset` puts the blocks back and gives everyone fresh loot
 - Or let that happen by itself on every loot refresh
+
+<img src="https://raw.githubusercontent.com/ESMP-FUN/BetterEndCities/main/docs/.gitbook/assets/player-claimed.png" alt="A player holding a freshly claimed elytra, with Elytra claimed. Happy flying! above the hotbar" width="800" />
 
 **Your own words**
 - Reword or recolour any message, menu page or hint in `messages.yml`
@@ -152,6 +159,7 @@ discovery:
 
 ## Help
 
+- **[Guide](https://github.com/ESMP-FUN/BetterEndCities/blob/main/docs/README.md)** - start here, every step with pictures
 - **[Discord](https://discord.gg/aWMU2JNXex)** - ask me directly. Tell me "if it did X, I'd use it" and there's a good chance it ships
 - **[Bug reports](https://github.com/ESMP-FUN/BetterEndCities/issues)** | **[Source](https://github.com/ESMP-FUN/BetterEndCities)**
 

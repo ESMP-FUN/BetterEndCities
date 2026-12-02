@@ -1,89 +1,124 @@
-# Quick Start
+# Run the setup tour
 
-Everything is on as soon as the server starts. Use this page to see each feature working.
+The tour asks about the plugin's main settings one at a time, in plain words,
+and every answer works straight away. Twelve questions, about two minutes.
 
-***
+## Step 1 - Open the tour
 
-## What's on by default
+In game, as an operator, click **[setup tour]** in the chat hint, or run:
 
-| Feature | Default | What it does |
-|---|---|---|
-| **Finding cities** | on | Cities register as players travel near them |
-| **Renewable elytras** | on, free | Each player can take one elytra from each ship |
-| **Per-player loot** | on, 12 hours | Each player gets their own copy of a city's chests |
-| **Protection** | on, whole city | City blocks can't be broken, built on or blown up |
-| **Saved copies** | on | A copy of each city is saved when it's found |
-| **Putting blocks back** | **off** | A refresh gives fresh loot only |
+```
+/betterend setup
+```
 
-Putting blocks back is off because rewriting blocks can hurt players standing inside. [Turn it on](../guides/snapshots-and-resets.md#putting-blocks-back-on-every-refresh) if cities are only for farming.
+A welcome window opens:
 
-***
+<figure><img src="../.gitbook/assets/tour-welcome.png" alt="The welcome window with Start the tour, Skip, defaults are fine, and Close"><figcaption></figcaption></figure>
 
-## See it working
+* **Start the tour** goes to the first question.
+* **Skip, defaults are fine** closes it and stops the join hint. Everything
+  already works.
+* **Close** closes it for now; the hint comes back on a later join.
 
-1. **Go to an End City.** When it loads, the console logs it:
+## Step 2 - Read one question
 
-   ```
-   [BetterEndCities] Discovered End City #1 in world_the_end (1264,0,-368)..(1329,100,-303), 14 pieces
-   ```
+Click **Start the tour**. Every question looks like this:
 
-   Staff with `betterend.discovery.notify` also get a chat message they can click to teleport there.
+<figure><img src="../.gitbook/assets/tour-elytra.png" alt="Question 1 of 12, Renewable elytra frames?, with Turn on, Turn off, Skip, Stop and Pause"><figcaption></figcaption></figure>
 
-2. **Punch the ship's elytra frame.** You get an elytra and the frame keeps its own. A second player can do the same.
+* **The top line** says where you are, here question 1 of 12.
+* **The yellow line** is the question, with what it does underneath.
+* **Currently** shows the setting as it is now.
+* **Turn on** and **Turn off** save your answer and go to the next question.
+* **Skip** goes on and leaves the setting as it is. **Back** goes to the
+  question before.
+* **Pause** closes the tour; `/betterend setup` carries on from the same
+  question later, even after a restart. **Stop** ends it.
 
-3. **Open a chest and take the loot.** Another player opening the same chest still finds it full.
+Emerald SMP wants renewable elytras, so it clicks **Turn on**.
 
-4. **Try breaking a tower block** on a non-op account. It's stopped, and a message above the hotbar says why.
+## Step 3 - Decide who can claim
 
-5. **Check the city** with `/betterend list` and `/betterend info 1`.
+Some questions have a row of choices instead of on and off:
+
+<figure><img src="../.gitbook/assets/tour-claim-mode.png" alt="Question 2 of 12, Who can claim, how often?, with three choices"><figcaption></figcaption></figure>
+
+* **Once per ship.** Each player can take one elytra from each ship. Finding
+  another ship means another elytra. This is the default.
+* **Again after each loot refresh.** A player can claim from the same ship
+  again each time that city's loot comes back.
+* **Once per player, total.** One elytra per player, ever, from any ship.
+
+Emerald SMP clicks **Once per ship**.
+
+## Step 4 - Put a price on it
+
+Questions 3 and 4 set what a claim costs. Question 3 is how many of the cost
+item a claim takes:
+
+<figure><img src="../.gitbook/assets/tour-cost.png" alt="Question 3 of 12, How many of the cost item does a claim take?, Free, 1, 2, 4, 8 and 16"><figcaption></figcaption></figure>
+
+The cost item is a **shulker shell** until you pick another one. Emerald SMP
+clicks **4**, so an elytra costs four shulker shells: something a player earns
+by fighting through the city first.
+
+Question 4 adds experience levels on top. Emerald SMP clicks **None**.
 
 {% hint style="info" %}
-**Nothing in the console?** The city has to load in. Flying past fast can outrun that, so stop for a moment. See [Troubleshooting](../troubleshooting.md#cities-arent-being-found).
+**Want a different item?** The tour's last window has a **Choose Cost Item**
+button. [Elytra frames and prices](../guides/elytra-claims.md#claim-cost) shows
+how it works.
 {% endhint %}
 
-{% hint style="warning" %}
-**Testing protection as an op?** Ops are let through by default. Use a normal account, or remove `betterend.bypass.protection` from yourself.
-{% endhint %}
+Question 5 asks about the floating note above the frame that shows the price.
+Click **Turn on**.
 
-***
+## Step 5 - Decide when loot comes back
 
-## Change a setting
+Question 6 turns on per-player loot: every player gets their own copy of each
+city chest. Click **Turn on**. Question 7 then asks how long before a city's
+loot comes back:
 
-```
-/betterend          # the settings menu
-/betterend setup    # a guided tour, one question at a time
-```
+<figure><img src="../.gitbook/assets/tour-refresh.png" alt="Question 7 of 12, When does a city's loot come back?, from Never to After a week"><figcaption></figcaption></figure>
 
-Ops get a short reminder to run the tour when they join, at most once a week and three times in all, until they open it.
+Each city counts down on its own, starting when someone first loots it. Emerald
+SMP keeps **After 12 hours**. Pick **Never** if each player should loot each
+chest only once.
 
-{% content-ref url="config-menu.md" %}
-[config-menu.md](config-menu.md)
-{% endcontent-ref %}
+## Step 6 - Choose what is protected
 
-***
+Question 8 turns protection on. Question 9 asks how much of the city it covers:
 
-## Three settings worth deciding
+<figure><img src="../.gitbook/assets/tour-scope.png" alt="Question 9 of 12, What is protected?, The whole city or Only the ship and the city's chests"><figcaption></figcaption></figure>
 
-### How often can a player get an elytra?
+* **The whole city.** Every tower, bridge and the ship.
+* **Only the ship and the city's chests.** Towers and bridges are left open.
 
-`elytra.claim-mode`: `per-ship` (default, one per ship), `per-refresh` (again after each loot refresh) or `global` (one in total). [More](../guides/elytra-claims.md#claim-modes)
+Emerald SMP clicks **The whole city**. Question 10 asks whether to tell a
+player why their break was stopped; click **Turn on**.
 
-### Should an elytra cost something?
+## Step 7 - Saved copies
 
-Free by default. Charge an item, XP levels, or both, in `/betterend` on **Elytra Frames** and **Choose Cost Item**. [More](../guides/elytra-claims.md#claim-cost)
+Question 11 saves a copy of each city when it's found, so you can put it back
+later. Click **Turn on**. The last question is the one to think about:
 
-### How often does loot come back?
+<figure><img src="../.gitbook/assets/tour-auto-reset.png" alt="Question 12 of 12, Put a city's blocks back every time its loot comes back?, Currently: Off"><figcaption></figcaption></figure>
 
-`loot.refresh-hours`, 12 by default. `0` means never, so each player loots each chest once. [More](../guides/per-player-loot.md)
+With this on, every loot refresh also rebuilds the city from its copy. That
+undoes griefing, but it erases anything players built there and can trap a
+player who is inside. Emerald SMP's players build in cities, so it clicks
+**Turn off**.
 
-***
+## Step 8 - Done
 
-## What's next?
+The last window sums up the main choices:
 
-{% content-ref url="basic-configuration.md" %}
-[basic-configuration.md](basic-configuration.md)
-{% endcontent-ref %}
+<figure><img src="../.gitbook/assets/tour-finish.png" alt="Setup complete: Elytra once per ship, a claim costs 4 x Shulker Shell, loot comes back after 12 hours"><figcaption></figcaption></figure>
 
-{% content-ref url="../guides/elytra-claims.md" %}
-[elytra-claims.md](../guides/elytra-claims.md)
-{% endcontent-ref %}
+* **Open the menu** opens `/betterend`, where every setting lives.
+* **Choose Cost Item** picks a different cost item from your inventory.
+* **Done** closes the window.
+
+To run the tour again from the top, use `/betterend setup start`.
+
+Next: [Your first End City](first-city.md).

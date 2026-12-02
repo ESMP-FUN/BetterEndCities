@@ -38,7 +38,7 @@ Opens the [settings menu](../getting-started/config-menu.md). In game only.
 
 ### `/betterend setup`
 
-Starts the [setup tour](../getting-started/config-menu.md#the-setup-tour), or carries on where it was paused. `/betterend setup start` begins again from the top. In game only.
+Starts the [setup tour](../getting-started/quick-start.md), or carries on where it was paused. `/betterend setup start` begins again from the top. In game only.
 
 ### `/betterend list`
 
@@ -50,7 +50,7 @@ Shows the city's world, bounds, number of pieces, whether it has a ship, whether
 
 ### `/betterend tp <id>`
 
-Teleports you on top of the city's base tower. In game only.
+Teleports you on top of the city's first tower. In game only.
 
 ### `/betterend snapshot <id>`
 
