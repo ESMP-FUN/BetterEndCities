@@ -8,15 +8,15 @@ buildscript {
     dependencies {
         // 7.9.1+ reads Java 25 class files (the Paper 26.x API).
         classpath("com.guardsquare:proguard-gradle:7.10.0")
-        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+        classpath("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     }
     configurations.classpath {
-        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.20")
+        resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     }
 }
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("com.gradleup.shadow") version "9.6.1"
     id("xyz.jpenilla.run-paper") version "3.1.0"
 }
@@ -77,20 +77,20 @@ project(":adapter-v26_4") {
 project(":common") {
     dependencies {
         "implementation"("org.jetbrains.kotlin:kotlin-stdlib")
-        "implementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+        "implementation"("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 
         // Every Paper and Spigot server ships both drivers, and the plugin class loader asks
         // the server for any class the jar lacks, so Hikari finds them there. Compiled against
         // what Paper 26.1.2, the oldest supported server, ships.
         "compileOnly"("org.xerial:sqlite-jdbc:3.49.1.0")
         "compileOnly"("com.mysql:mysql-connector-j:9.2.0")
-        "implementation"("com.zaxxer:HikariCP:6.2.1")
+        "implementation"("com.zaxxer:HikariCP:7.1.0")
 
         "implementation"("com.github.darkstarworks.PluginPulse:pluginpulse-core:v0.8.0")
 
-        "implementation"("dev.faststats.metrics:bukkit:0.28.0")
+        "implementation"("dev.faststats.metrics:bukkit:0.33.0")
 
-        "testImplementation"("org.junit.jupiter:junit-jupiter:5.10.1")
+        "testImplementation"("org.junit.jupiter:junit-jupiter:6.1.3")
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
         "testImplementation"("io.papermc.paper:paper-api:$paper261")
     }

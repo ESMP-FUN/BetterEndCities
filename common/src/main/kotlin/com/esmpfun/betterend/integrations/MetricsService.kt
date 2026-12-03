@@ -3,8 +3,9 @@ package com.esmpfun.betterend.integrations
 import com.esmpfun.betterend.BetterEnd
 import dev.faststats.Attributes
 import dev.faststats.ErrorTracker
+import dev.faststats.FastStatsContext
 import dev.faststats.Metrics
-import dev.faststats.bukkit.BukkitContext
+import dev.faststats.bukkit.FastStatsBukkit
 import dev.faststats.data.Metric
 
 /**
@@ -17,7 +18,7 @@ object MetricsService {
     private const val PROJECT_TOKEN: String = "0f6a0acd2f476c81fd3241d567a8c546"
 
     @Volatile
-    private var context: BukkitContext? = null
+    private var context: FastStatsContext? = null
 
     @Volatile
     private var errorTracker: ErrorTracker? = null
@@ -33,10 +34,11 @@ object MetricsService {
         } else null
 
         return try {
-            val ctx = BukkitContext.Factory(plugin, PROJECT_TOKEN)
-                .also { f -> tracker?.let { f.errorTrackerService(it) } }
+            val ctx = FastStatsBukkit.builder(plugin)
+                .token(PROJECT_TOKEN)
+                .also { b -> tracker?.let { b.errorTrackerService(it) } }
                 .metrics { factory -> registerMetrics(plugin, factory) }
-                .create()
+                .build()
 
             // Must run on the main thread during enable; the caller is inside scheduler.runTask.
             ctx.ready()
