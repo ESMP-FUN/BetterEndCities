@@ -125,7 +125,7 @@ protection:
 | `scope` | `whole-city` | `whole-city`: every tower, bridge and the ship. `ship-only`: only the ship and the city's loot chests |
 | `dragon-head-takeable` | `false` | Players may take the ship's dragon head once. Resets never put it back |
 | `piece-padding` | `3` | Blocks protection reaches past each tower's walls |
-| `block-place` | `true` | Also stop building inside, including buckets |
+| `block-place` | `true` | Also stop building inside, including buckets and dispensers aimed in from outside |
 | `block-explosions` | `true` | Also stop creepers, TNT and other explosions |
 | `notify-denied` | `true` | Tell the player why, just above the hotbar |
 

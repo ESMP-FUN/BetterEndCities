@@ -8,10 +8,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Changed
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). Without the setting, it works as `if-possible`.
 - **Smaller download** (12.4 MB down to 2.1 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
-- **One download for every version.** The same jar runs on Minecraft 26.1, 26.2 and 26.3, and protects cushions on 26.3. The `-mc26` and `-mc263` jars update themselves to it.
+- **One download for every version.** The same jar runs on Minecraft 26.1, 26.2, 26.3 and 26.4, and protects cushions on 26.3 and newer. The `-mc26` and `-mc263` jars update themselves to it.
 - **The setup tour asks one question at a time.** Every answer works straight away. It can go back, pause and carry on later (even after a restart), or stop. The join reminder now shows at most once a week and three times in all, and `setup.reminder: false` turns it off.
 
+### Added
+- **Supports Minecraft 26.4:** brittle ice inside a protected city holds (nobody cracks it and a crack from outside stops at the edge), the new 26.4 blocks are saved and put back by resets, and menu text keeps its line breaks on the 26.4 client.
+
 ### Fixed
+- **A dispenser outside a city can no longer build into it.** Water, lava and powder snow buckets, shulker boxes, pumpkins, skulls, flint and steel and the like are stopped when **Also stop players building inside** is on. Dispensers inside the city still work.
 - **A price set without picking an item now charges it.** The menu and the tour showed a shulker shell as the cost item, but claims stayed free until an item was picked. If you set a Cost and never picked an item, claims now cost that many shulker shells.
 - **Runs on Folia.** The plugin was never marked as Folia-ready, so Folia refused to load it.
 - **The menu and the tour's last window name the whole price**, experience levels included. A levels-only price used to read "Claims are free".

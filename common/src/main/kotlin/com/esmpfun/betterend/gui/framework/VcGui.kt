@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.inventory.Inventory
+import org.bukkit.inventory.ItemStack
 
 /** A chest GUI whose slots carry their own click handlers; see [VcGuiListener]. */
 abstract class VcGui(
@@ -37,7 +38,7 @@ abstract class VcGui(
     }
 
     open fun render(inv: Inventory) {
-        for (i in slots.indices) inv.setItem(i, slots[i]?.stack)
+        for (i in slots.indices) inv.setItem(i, slots[i]?.stack?.let(menuItemLook))
     }
 
     fun update() {
@@ -57,5 +58,11 @@ abstract class VcGui(
 
     open fun handleDrag(ctx: DragContext) {
         ctx.event.isCancelled = true
+    }
+
+    companion object {
+        /** Turns a slot's item into the copy the player sees. Set once at startup by the version adapter. */
+        @Volatile
+        var menuItemLook: (ItemStack) -> ItemStack = { it }
     }
 }

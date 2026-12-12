@@ -19,7 +19,7 @@ Open `/betterend` and click **Protection**:
 | **What is protected** | `protection.scope` | The whole city | `whole-city`, or `ship-only` for only the ship and the city's loot chests |
 | **Players may take the ship's dragon head** | `protection.dragon-head-takeable` | off | Players may take the ship's dragon head once |
 | **Reach past each tower** | `protection.piece-padding` | 3 | How many blocks protection reaches past each tower's walls |
-| **Also stop players building inside** | `protection.block-place` | on | Also stop building, including water and lava buckets |
+| **Also stop players building inside** | `protection.block-place` | on | Also stop building, including water and lava buckets, and dispensers outside the city placing or pouring things into it |
 | **Also protect from explosions** | `protection.block-explosions` | on | Also stop creepers, TNT and other explosions |
 | **Tell players why** | `protection.notify-denied` | on | The note just above the hotbar |
 
@@ -70,6 +70,14 @@ on 26.3 and newer. A cushion can't be placed in a protected city, taken, blown
 up or knocked off by a mob. Placing follows **Also stop players building
 inside**. Cushions the game removes itself, such as one whose support block is
 gone, are left alone.
+
+## Brittle ice (Minecraft 26.4)
+
+Brittle ice cracks when someone stands on it and then breaks, and a crack
+spreads to brittle ice next to it. End Cities have none of their own, but if
+you add some, it holds inside a protected city: players and mobs don't crack
+it, and a crack from outside stops at the city's edge. Staff with
+`betterend.bypass.protection` still crack it.
 
 ## Turning it off
 

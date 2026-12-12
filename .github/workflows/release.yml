@@ -47,7 +47,7 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           PROJECT_ID: QsWiy0Ar
           LOADERS: paper purpur folia
-          MC_VERSIONS: 26.1 26.1.1 26.1.2 26.2 26.3
+          MC_VERSIONS: 26.1 26.1.1 26.1.2 26.2 26.3 26.4
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           case "$VERSION" in

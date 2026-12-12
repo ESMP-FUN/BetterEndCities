@@ -34,8 +34,7 @@ version = "0.6.0"
 // ============================================================================
 val paper261 = "26.1.2.build.72-stable"
 val paper263 = "26.3.build.249-stable"
-// TODO(26.4): no Paper 26.4 API is published yet. Point this at it once it is.
-val paper264 = (findProperty("paper264Api") as String?) ?: paper263
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
 
 val paperApi = mapOf(
     ":common" to paper261,
@@ -117,6 +116,7 @@ dependencies {
 
     proguardApiOldest("io.papermc.paper:paper-api:$paper261")
     proguardApiNewer("io.papermc.paper:paper-api:$paper263")
+    proguardApiNewer("io.papermc.paper:paper-api:$paper264")
     proguardLibraries("org.xerial:sqlite-jdbc:3.49.1.0")
     proguardLibraries("com.mysql:mysql-connector-j:9.2.0")
 }

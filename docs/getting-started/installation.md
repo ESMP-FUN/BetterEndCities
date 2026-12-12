@@ -7,8 +7,8 @@ from then on, with nothing to set up for each city.
 
 Get `BetterEndCities-<version>.jar` from
 [GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases) or
-Modrinth. The same jar runs on Minecraft 26.1, 26.2, 26.3 and newer; on 26.3
-and newer it also protects cushions.
+Modrinth. The same jar runs on Minecraft 26.1, 26.2, 26.3, 26.4 and newer; on
+26.3 and newer it also protects cushions, and on 26.4 brittle ice.
 
 {% hint style="info" %}
 **Had a `-mc26` or `-mc263` jar before?** Up to 0.5.1 there were two downloads.
@@ -24,7 +24,7 @@ Either one updates itself to the single jar, or swap it by hand as in
 
 ```
 [BetterEndCities] Better End Cities starting on Paper...
-[BetterEndCities] Using the support for Minecraft 26.3.
+[BetterEndCities] Using the support for Minecraft 26.4.
 [BetterEndCities] Database pool initialized (SQLITE)
 [BetterEndCities] Loaded 0 End Cities into cache
 [BetterEndCities] Better End Cities ready.

@@ -98,7 +98,8 @@ protection:
   # How many blocks protection reaches past each tower's walls, to cover its
   # trim. 3 fits vanilla cities. Higher starts protecting empty space nearby.
   piece-padding: 3
-  # Also stop players building inside a protected part of a city.
+  # Also stop players building inside a protected part of a city, and stop
+  # dispensers outside it placing or pouring things into it.
   block-place: true
   # Also protect cities from creepers, TNT and other explosions.
   block-explosions: true

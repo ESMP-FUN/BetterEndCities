@@ -100,6 +100,7 @@ class BetterEnd : JavaPlugin() {
         elytraClaimManager = ElytraClaimManager(this)
         snapshotManager = SnapshotManager(this)
         val adapter = ServerAdapters.pick(logger)
+        com.esmpfun.betterend.gui.framework.VcGui.menuItemLook = adapter::menuItem
 
         setupState = SetupState(dataFolder)
         moveOldSetupFlag()

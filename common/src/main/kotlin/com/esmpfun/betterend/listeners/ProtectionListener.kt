@@ -8,12 +8,14 @@ import org.bukkit.NamespacedKey
 import org.bukkit.block.Block
 import org.bukkit.block.BlockFace
 import org.bukkit.block.TileState
+import org.bukkit.block.data.Directional
 import org.bukkit.entity.Entity
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockBreakEvent
+import org.bukkit.event.block.BlockDispenseEvent
 import org.bukkit.event.block.BlockExplodeEvent
 import org.bukkit.event.block.BlockPistonExtendEvent
 import org.bukkit.event.block.BlockPistonRetractEvent
@@ -35,6 +37,13 @@ class ProtectionListener(private val plugin: BetterEnd) : Listener {
         val CONTAINERS = setOf(
             Material.CHEST, Material.TRAPPED_CHEST, Material.BARREL,
             Material.DISPENSER, Material.DROPPER, Material.BREWING_STAND,
+        )
+
+        /** Dispensed items that change the block in front, besides buckets and shulker boxes. */
+        val BLOCK_CHANGING_DISPENSE = setOf(
+            Material.FLINT_AND_STEEL, Material.FIRE_CHARGE, Material.CARVED_PUMPKIN,
+            Material.WITHER_SKELETON_SKULL, Material.HONEYCOMB, Material.POTION, Material.GLOWSTONE,
+            Material.GLASS_BOTTLE, Material.SHEARS, Material.BONE_MEAL,
         )
     }
 
@@ -66,6 +75,11 @@ class ProtectionListener(private val plugin: BetterEnd) : Listener {
             (city.inShip(block.location, pad()) || city.shipAnchor == null)
 
     private fun isProtected(block: Block): Boolean = protectingCity(block) != null
+
+    /** True when protection is on and [block] is protected. For listeners only some versions have. */
+    fun guards(block: Block): Boolean = enabled() && plugin.isReady && isProtected(block)
+
+    fun canBypass(player: Player): Boolean = player.hasPermission(BYPASS)
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     fun onBlockBreak(event: BlockBreakEvent) {
@@ -109,6 +123,21 @@ class ProtectionListener(private val plugin: BetterEnd) : Listener {
         if (shipOnly() && !city.inShip(event.block.location, pad())) return
         event.isCancelled = true
         notifyDenied(event.player, city, event.block)
+    }
+
+    // A dispenser outside the city placing, pouring, lighting or changing a block inside it.
+    // Paper 26.4's data-driven dispensers still fire this for every behaviour.
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    fun onDispense(event: BlockDispenseEvent) {
+        if (!enabled() || !plugin.isReady) return
+        if (!plugin.config.getBoolean("protection.block-place", true)) return
+        val type = event.item.type
+        val name = type.name
+        if (!name.endsWith("BUCKET") && !name.endsWith("SHULKER_BOX") && type !in BLOCK_CHANGING_DISPENSE) return
+        val facing = (event.block.blockData as? Directional)?.facing ?: return
+        val city = protectingCity(event.block.getRelative(facing)) ?: return
+        if (protectingCity(event.block)?.id == city.id) return
+        event.isCancelled = true
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
