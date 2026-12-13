@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [0.6.0] - Unreleased
+## [0.6.0] - 2026-12-13
 ### Changed
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). Without the setting, it works as `if-possible`.
 - **Smaller download** (12.4 MB down to 2.1 MB): the plugin now uses the SQLite and MySQL database drivers your server already has.
