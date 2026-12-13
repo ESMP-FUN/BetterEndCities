@@ -192,8 +192,7 @@ object BeDialogs {
     fun closeButton(plugin: BetterEnd, player: Player, key: String): ActionButton =
         button(plugin, key, NamedTextColor.RED) { player.closeDialog() }
 
-    // ── the /betterend menu ──────────────────────────────────────────────────
-
+    // The /betterend menu
     fun openMainMenu(plugin: BetterEnd, player: Player) {
         val m = plugin.messages
         val cities = plugin.cityManager.all().size
@@ -244,8 +243,7 @@ object BeDialogs {
     /** "shulker shell" for the cost item's type. */
     fun itemName(item: org.bukkit.inventory.ItemStack): String = item.type.name.lowercase().replace('_', ' ')
 
-    // ── feature dialogs ──────────────────────────────────────────────────────
-
+    // Feature dialogs
     // The amount slider tops out at the cost item's stack size. The item itself is picked in CurrencyPickerView.
     fun openElytra(plugin: BetterEnd, player: Player) {
         val m = plugin.messages

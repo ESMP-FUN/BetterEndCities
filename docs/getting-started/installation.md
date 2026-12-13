@@ -42,11 +42,11 @@ The plugin makes a folder for itself:
 
 ```
 plugins/BetterEndCities/
-├── config.yml        settings (all changeable in game)
-├── messages.yml      every text the plugin shows
-├── database.db       cities, elytra claims and loot
-├── setup-state.yml   how far the setup tour got
-└── snapshots/        a saved copy of each city
+  config.yml        settings (all changeable in game)
+  messages.yml      every text the plugin shows
+  database.db       cities, elytra claims and loot
+  setup-state.yml   how far the setup tour got
+  snapshots/        a saved copy of each city
 ```
 
 ## Step 3 - Join as an operator

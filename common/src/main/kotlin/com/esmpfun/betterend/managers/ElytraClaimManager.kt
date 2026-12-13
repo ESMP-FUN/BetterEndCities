@@ -117,8 +117,7 @@ class ElytraClaimManager(private val plugin: BetterEnd) {
         claims.remove(cityId)
     }
 
-    // ── price ────────────────────────────────────────────────────────────────
-
+    // Price
     /** What [player]'s next claim costs: [items] of the single [item] (null = no item) plus [levels]. */
     data class Price(val levels: Int, val item: ItemStack?, val items: Int, val doublings: Int)
 
@@ -143,8 +142,7 @@ class ElytraClaimManager(private val plugin: BetterEnd) {
         return Price(levels, base?.clone()?.apply { amount = 1 }, (base?.amount ?: 0) * factor, doublings)
     }
 
-    // ── cost item ────────────────────────────────────────────────────────────
-
+    // Cost item
     /** The cost item with `elytra.cost.amount` as its amount, or null when there is none. */
     fun costStack(): ItemStack? {
         val amount = plugin.config.getInt("elytra.cost.amount", 0)

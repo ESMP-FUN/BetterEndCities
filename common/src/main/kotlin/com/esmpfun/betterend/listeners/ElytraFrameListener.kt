@@ -134,8 +134,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
     private fun enabled() = plugin.config.getBoolean("elytra.enabled", true)
     private fun textDisplay() = plugin.config.getBoolean("elytra.text-display", true)
 
-    // ── identification ───────────────────────────────────────────────────────
-
+    // Identification
     @EventHandler(priority = EventPriority.MONITOR)
     fun onEntitiesLoad(event: EntitiesLoadEvent) {
         if (!enabled()) return
@@ -155,8 +154,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
         }
     }
 
-    // ── aura ─────────────────────────────────────────────────────────────────
-
+    // Aura
     init {
         // Frames already loaded before the plugin started never fire EntitiesLoadEvent.
         if (!plugin.scheduler.isFolia) {
@@ -212,8 +210,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
         return true
     }
 
-    // ── claiming ─────────────────────────────────────────────────────────────
-
+    // Claiming
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onFrameChange(event: PlayerItemFrameChangeEvent) {
         if (!enabled() || !plugin.isReady) return
@@ -308,8 +305,7 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
         }
     }
 
-    // ── frame protection ─────────────────────────────────────────────────────
-
+    // Frame protection
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onHangingBreak(event: HangingBreakEvent) {
         if (!enabled()) return
