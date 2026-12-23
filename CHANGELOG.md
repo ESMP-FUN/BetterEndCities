@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## [Unreleased]
+## [0.6.1] - 2026-12-23
 ### Fixed
 - **City loot could be handed out twice.** Clicking a chest again while it was still loading, closing and reopening one very quickly, or a database that was away for a moment could each show a full chest that was already emptied. A chest that can't be read now says so and stays closed.
 - **Loot shared by staff is no longer rolled again** when the database is away for a moment.

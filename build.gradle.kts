@@ -22,7 +22,7 @@ plugins {
 }
 
 group = "com.esmpfun"
-version = "0.6.0"
+version = "0.6.1"
 
 // ============================================================================
 // One jar for every supported Minecraft version (26.1 and newer):
