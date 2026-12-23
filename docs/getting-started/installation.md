@@ -7,7 +7,7 @@ from then on, with nothing to set up for each city.
 
 Get `BetterEndCities-<version>.jar` from
 [GitHub Releases](https://github.com/ESMP-FUN/BetterEndCities/releases) or
-Modrinth. The same jar runs on Minecraft 26.1, 26.2, 26.3, 26.4 and newer; on
+Modrinth. The same jar runs on Minecraft 26.1, 26.2, 26.3, 26.4, 26.4.1 and newer; on
 26.3 and newer it also protects cushions, and on 26.4 brittle ice.
 
 {% hint style="info" %}

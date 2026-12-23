@@ -34,7 +34,7 @@ version = "0.6.0"
 // ============================================================================
 val paper261 = "26.1.2.build.72-stable"
 val paper263 = "26.3.build.249-stable"
-val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.build.64-alpha"
+val paper264 = (findProperty("paper264Api") as String?) ?: "26.4.1.build.84-alpha"
 
 val paperApi = mapOf(
     ":common" to paper261,
@@ -85,7 +85,7 @@ project(":common") {
         "compileOnly"("com.mysql:mysql-connector-j:9.2.0")
         "implementation"("com.zaxxer:HikariCP:7.1.0")
 
-        "implementation"("com.github.darkstarworks.PluginPulse:pluginpulse-core:v0.8.0")
+        "implementation"("com.github.ESMP-FUN.PluginPulse:pluginpulse-core:v0.13.0")
 
         "implementation"("dev.faststats.metrics:bukkit:0.33.0")
 

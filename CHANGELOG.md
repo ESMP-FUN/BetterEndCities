@@ -13,6 +13,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **A city that couldn't be saved is tried again** the next time a player goes near it, instead of after a restart.
 - **`/betterend reload` updates the price note above elytra frames,** and the notes disappear everywhere when elytra frames are switched off.
 
+### Changed
+- **Update checks are lighter and calmer.** A restart reuses the last answer instead of asking again, a site that can't be reached is tried less and less often, and the "update available" line shows once per version.
+
+### Added
+- **Supports Minecraft 26.4.1.**
+
 ## [0.6.0] - 2026-12-13
 ### Changed
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). Without the setting, it works as `if-possible`.
