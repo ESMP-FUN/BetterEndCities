@@ -137,15 +137,15 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
     // Identification
     @EventHandler(priority = EventPriority.MONITOR)
     fun onEntitiesLoad(event: EntitiesLoadEvent) {
-        if (!enabled()) return
         if (event.world.environment != World.Environment.THE_END) return
         for (entity in event.entities) {
             if (entity is TextDisplay &&
                 entity.persistentDataContainer.has(displayTag(plugin), PersistentDataType.BYTE)
             ) {
-                if (textDisplay()) entity.text(hintText(plugin)) else entity.remove()
+                if (enabled() && textDisplay()) entity.text(hintText(plugin)) else entity.remove()
                 continue
             }
+            if (!enabled()) continue
             val frame = entity as? ItemFrame ?: continue
             if (!isShipFrame(frame)) continue
             loadedShipFrames.add(frame)
@@ -197,10 +197,12 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
 
     /** Tag check first; the structure test runs once and stamps the tag. */
     private fun isShipFrame(frame: ItemFrame): Boolean {
-        if (frame.persistentDataContainer.has(frameTag, PersistentDataType.BYTE)) return true
+        if (frame.persistentDataContainer.has(frameTag, PersistentDataType.BYTE)) return managed(frame)
         if (frame.persistentDataContainer.has(playerPlacedTag, PersistentDataType.BYTE)) return false
         if (frame.item.type != Material.ELYTRA) return false
         if (frame.world.environment != World.Environment.THE_END) return false
+        // Cities the plugin was told to leave alone keep a vanilla frame, unless already registered.
+        if (!managed(frame)) return false
         if (!StructureUtil.isNear(frame.location, Structure.END_CITY, 8.0)) return false
         frame.persistentDataContainer.set(frameTag, PersistentDataType.BYTE, 1)
         // Also marks the ship when snapshot.auto-capture is off and no dragon head was seen.
@@ -209,6 +211,9 @@ class ElytraFrameListener(private val plugin: BetterEnd) : Listener {
         }
         return true
     }
+
+    private fun managed(frame: ItemFrame): Boolean =
+        plugin.discoveryManager.covers(frame.world) || plugin.cityManager.getCachedCityAt(frame.location) != null
 
     // Claiming
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

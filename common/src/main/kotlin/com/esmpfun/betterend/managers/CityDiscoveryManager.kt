@@ -24,10 +24,12 @@ class CityDiscoveryManager(private val plugin: BetterEnd) {
         plugin.config.getStringList("discovery.excluded-worlds")
             .any { it.equals(world.name, ignoreCase = true) }
 
+    /** Whether new cities in [world] get registered. Elsewhere, only cities already found are ours. */
+    fun covers(world: World): Boolean = enabled() && !excluded(world)
+
     /** Must run on the region that owns the structure's chunk; the database work goes async. */
     fun handle(world: World, gs: GeneratedStructure) {
-        if (!enabled()) return
-        if (excluded(world)) return
+        if (!covers(world)) return
 
         val bb = gs.boundingBox
         val origin = Triple(
@@ -42,8 +44,18 @@ class CityDiscoveryManager(private val plugin: BetterEnd) {
         val region = if (pieces.isNotEmpty()) IntBox.union(pieces) else IntBox.fromBukkit(bb)
 
         plugin.launchAsync {
-            if (plugin.cityManager.existsAt(world.name, origin)) return@launchAsync
-            val city = plugin.cityManager.registerCity(world.name, region, origin, pieces) ?: return@launchAsync
+            val city = try {
+                if (plugin.cityManager.existsAt(world.name, origin)) return@launchAsync
+                plugin.cityManager.registerCity(world.name, region, origin, pieces)
+            } catch (e: java.sql.SQLException) {
+                plugin.logger.warning("Could not look up the End City at $origin in ${world.name}: ${e.message}")
+                null
+            }
+            if (city == null) {
+                // Tried again the next time one of its chunks loads.
+                seen.remove(key)
+                return@launchAsync
+            }
             notifyDiscovery(city)
             if (plugin.config.getBoolean("snapshot.auto-capture", true)) {
                 plugin.snapshotManager.capture(city)

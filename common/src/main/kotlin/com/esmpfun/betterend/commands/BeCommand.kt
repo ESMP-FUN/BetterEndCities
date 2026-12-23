@@ -2,6 +2,7 @@ package com.esmpfun.betterend.commands
 
 import com.esmpfun.betterend.BetterEnd
 import com.esmpfun.betterend.gui.dialog.BeDialogs
+import com.esmpfun.betterend.listeners.ElytraFrameListener
 import com.esmpfun.betterend.models.EndCity
 import io.papermc.paper.command.brigadier.BasicCommand
 import io.papermc.paper.command.brigadier.CommandSourceStack
@@ -43,6 +44,7 @@ class BeCommand(private val plugin: BetterEnd, private val setup: SetupCommand) 
             "reload" -> {
                 plugin.reloadConfig()
                 msg.load()
+                ElytraFrameListener.refreshLoaded(plugin)
                 sender.sendMessage(msg.get("command.reload-done"))
             }
             "update" -> io.github.darkstarworks.pluginpulse.PluginPulse.handleUpdateCommand(

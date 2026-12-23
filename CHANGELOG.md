@@ -9,6 +9,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **City loot could be handed out twice.** Clicking a chest again while it was still loading, closing and reopening one very quickly, or a database that was away for a moment could each show a full chest that was already emptied. A chest that can't be read now says so and stays closed.
 - **Loot shared by staff is no longer rolled again** when the database is away for a moment.
 - **A chest left open while the city's loot came back** no longer puts your old, emptied copy in place of the fresh one.
+- **The ship's elytra can be taken in worlds the plugin leaves alone.** In a world under `excluded-worlds`, or with finding cities switched off, the frame refused every punch with "still registering".
+- **A city that couldn't be saved is tried again** the next time a player goes near it, instead of after a restart.
+- **`/betterend reload` updates the price note above elytra frames,** and the notes disappear everywhere when elytra frames are switched off.
 
 ## [0.6.0] - 2026-12-13
 ### Changed
