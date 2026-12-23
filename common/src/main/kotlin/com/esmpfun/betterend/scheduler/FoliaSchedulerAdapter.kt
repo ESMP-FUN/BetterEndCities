@@ -71,14 +71,15 @@ class FoliaSchedulerAdapter(private val plugin: Plugin) : SchedulerAdapter {
     }
 
     override fun runAtEntity(entity: Entity, task: Runnable, retired: Runnable?) {
-        entity.scheduler.run(plugin, { task.run() }, retired)
+        // Null means it was already gone, and then Folia calls neither.
+        if (entity.scheduler.run(plugin, { task.run() }, retired) == null) retired?.run()
     }
 
     override fun runAtEntityLater(entity: Entity, task: Runnable, delayTicks: Long, retired: Runnable?) {
         if (delayTicks <= 0) {
             runAtEntity(entity, task, retired)
         } else {
-            entity.scheduler.runDelayed(plugin, { task.run() }, retired, delayTicks)
+            if (entity.scheduler.runDelayed(plugin, { task.run() }, retired, delayTicks) == null) retired?.run()
         }
     }
 

@@ -4,6 +4,8 @@ import com.esmpfun.betterend.BetterEnd
 import com.esmpfun.betterend.database.DatabaseManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.bukkit.inventory.ItemStack
 import java.io.ByteArrayInputStream
@@ -31,34 +33,45 @@ class ContainerLootManager(private val plugin: BetterEnd) {
     private val pendingCopies = ConcurrentHashMap<CopyKey, Array<ItemStack?>>()
     private val pendingTemplates = ConcurrentHashMap<TemplateKey, Array<ItemStack?>>()
 
+    // One write at a time, or an older save could land after a newer one, or after a clear,
+    // and bring taken loot back.
+    private val writes = Mutex()
+
+    private suspend fun writePendingCopy(key: CopyKey) = writes.withLock {
+        val latest = pendingCopies[key] ?: return@withLock
+        // A deleted city has nothing left to save to.
+        if (plugin.cityManager.byId(key.cityId) == null || saveContents(key.cityId, key.pos, key.player, latest)) {
+            pendingCopies.remove(key, latest)
+        }
+    }
+
+    private suspend fun writePendingTemplate(key: TemplateKey) = writes.withLock {
+        val latest = pendingTemplates[key] ?: return@withLock
+        if (plugin.cityManager.byId(key.cityId) == null || updateTemplateContents(key.cityId, key.pos, latest)) {
+            pendingTemplates.remove(key, latest)
+        }
+    }
+
     /** [contents] must not be touched afterwards. */
     fun queueSaveContents(cityId: Int, pos: ContainerPos, player: UUID, contents: Array<ItemStack?>) {
         val key = CopyKey(cityId, pos, player)
         pendingCopies[key] = contents
-        plugin.launchAsync {
-            if (saveContents(cityId, pos, player, contents)) pendingCopies.remove(key, contents)
-        }
+        plugin.launchAsync { writePendingCopy(key) }
     }
 
     /** [contents] must not be touched afterwards. */
     fun queueUpdateTemplate(cityId: Int, pos: ContainerPos, contents: Array<ItemStack?>) {
         val key = TemplateKey(cityId, pos)
         pendingTemplates[key] = contents
-        plugin.launchAsync {
-            if (updateTemplateContents(cityId, pos, contents)) pendingTemplates.remove(key, contents)
-        }
+        plugin.launchAsync { writePendingTemplate(key) }
     }
 
     /** Blocks until every waiting save is written. For shutdown. */
     fun flushPending() {
         if (pendingCopies.isEmpty() && pendingTemplates.isEmpty()) return
         runBlocking {
-            for ((k, contents) in pendingCopies) {
-                if (saveContents(k.cityId, k.pos, k.player, contents)) pendingCopies.remove(k, contents)
-            }
-            for ((k, contents) in pendingTemplates) {
-                if (updateTemplateContents(k.cityId, k.pos, contents)) pendingTemplates.remove(k, contents)
-            }
+            for (key in pendingCopies.keys) writePendingCopy(key)
+            for (key in pendingTemplates.keys) writePendingTemplate(key)
         }
         val lost = pendingCopies.size + pendingTemplates.size
         if (lost > 0) plugin.logger.warning("[ContainerLoot] $lost loot inventories could not be saved on shutdown.")
@@ -66,7 +79,7 @@ class ContainerLootManager(private val plugin: BetterEnd) {
 
     private fun Array<ItemStack?>.deepCopy(): Array<ItemStack?> = Array(size) { this[it]?.clone() }
 
-    /** Null on the player's first open. */
+    /** Null on the player's first open. Throws when the database can't be read, which is not the same thing. */
     suspend fun loadContents(
         cityId: Int,
         pos: ContainerPos,
@@ -97,7 +110,7 @@ class ContainerLootManager(private val plugin: BetterEnd) {
         } catch (e: Exception) {
             plugin.logger.warning("[ContainerLoot] Load failed (${pos.x},${pos.y},${pos.z}/$player): ${e.message}")
             com.esmpfun.betterend.integrations.MetricsService.reportHandled(e, "container-loot-load")
-            null
+            throw e
         }
     }
 
@@ -143,7 +156,7 @@ class ContainerLootManager(private val plugin: BetterEnd) {
         }
     }
 
-    /** Null until the container is first opened. */
+    /** Null until the container is first opened. Throws when the database can't be read. */
     suspend fun loadTemplate(
         cityId: Int,
         pos: ContainerPos
@@ -170,7 +183,7 @@ class ContainerLootManager(private val plugin: BetterEnd) {
             }
         } catch (e: Exception) {
             plugin.logger.warning("[ContainerLoot] Template load failed (${pos.x},${pos.y},${pos.z}): ${e.message}")
-            null
+            throw e
         }
     }
 
@@ -336,7 +349,9 @@ class ContainerLootManager(private val plugin: BetterEnd) {
     }
 
     /** Fresh loot for everyone; templates are kept. Returns copies removed. */
-    suspend fun clearCity(cityId: Int): Int = withContext(Dispatchers.IO) {
+    suspend fun clearCity(cityId: Int): Int = writes.withLock { deleteCityCopies(cityId) }
+
+    private suspend fun deleteCityCopies(cityId: Int): Int = withContext(Dispatchers.IO) {
         pendingCopies.keys.removeIf { it.cityId == cityId }
         try {
             plugin.databaseManager.connection.use { conn ->
@@ -356,7 +371,9 @@ class ContainerLootManager(private val plugin: BetterEnd) {
     }
 
     /** Returns copies removed. */
-    suspend fun clearPlayer(cityId: Int, player: UUID): Int = withContext(Dispatchers.IO) {
+    suspend fun clearPlayer(cityId: Int, player: UUID): Int = writes.withLock { deletePlayerCopies(cityId, player) }
+
+    private suspend fun deletePlayerCopies(cityId: Int, player: UUID): Int = withContext(Dispatchers.IO) {
         pendingCopies.keys.removeIf { it.cityId == cityId && it.player == player }
         try {
             plugin.databaseManager.connection.use { conn ->

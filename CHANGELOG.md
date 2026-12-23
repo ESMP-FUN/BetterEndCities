@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+### Fixed
+- **City loot could be handed out twice.** Clicking a chest again while it was still loading, closing and reopening one very quickly, or a database that was away for a moment could each show a full chest that was already emptied. A chest that can't be read now says so and stays closed.
+- **Loot shared by staff is no longer rolled again** when the database is away for a moment.
+- **A chest left open while the city's loot came back** no longer puts your old, emptied copy in place of the fresh one.
+
 ## [0.6.0] - 2026-12-13
 ### Changed
 - **The connection to a MySQL database is now encrypted** whenever the MySQL server offers it, so the password and data no longer travel in plain text. A new `database.mysql.ssl` setting can require it (`always`) or switch it off (`off`, only for a MySQL server on the same machine). Without the setting, it works as `if-possible`.

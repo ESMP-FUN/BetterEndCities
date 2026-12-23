@@ -185,6 +185,9 @@ loot:
   template-title: "Loot Template (shared)"
   # Sent to staff when they open that shared loot.
   editing-template: "<gray>Editing the shared loot template. Changes apply to every player's first open."
+  # Sent when a city chest can't be opened because the plugin can't reach its
+  # saved loot right now.
+  unavailable: "<red>This chest can't be opened right now. Please try again in a moment."
 
 # Sent to staff with the betterend.discovery.notify permission when a new
 # city is found. {id} city number, {world} world name, {x} {y} {z} the city's

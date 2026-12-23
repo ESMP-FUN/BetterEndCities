@@ -51,9 +51,15 @@ class ContainerLootListener(private val plugin: BetterEnd) : Listener {
     // Last open per player, so a double-fired click doesn't open twice.
     private val openDebounce = ConcurrentHashMap<UUID, Long>()
 
+    // Players whose chest is still being prepared. A second open meanwhile would show loot
+    // the first one already handed out.
+    private val opening = ConcurrentHashMap.newKeySet<UUID>()
+
+    /** [cycle] is the loot cycle this copy belongs to. */
     class CopyHolder(
         val cityId: Int,
-        val pos: ContainerLootManager.ContainerPos
+        val pos: ContainerLootManager.ContainerPos,
+        val cycle: Long,
     ) : InventoryHolder {
         lateinit var backing: Inventory
         override fun getInventory(): Inventory = backing
@@ -117,7 +123,26 @@ class ContainerLootListener(private val plugin: BetterEnd) : Listener {
         val keyLoc = keyBlock.location
         val keyMaterial = keyBlock.type
 
+        if (!opening.add(player.uniqueId)) return
         plugin.launchAsync {
+            try {
+                openCityContainer(player, city, pos, keyLoc, keyMaterial, size, isAdminEdit)
+            } finally {
+                opening.remove(player.uniqueId)
+            }
+        }
+    }
+
+    private suspend fun openCityContainer(
+        player: Player,
+        city: EndCity,
+        pos: ContainerLootManager.ContainerPos,
+        keyLoc: Location,
+        keyMaterial: Material,
+        size: Int,
+        isAdminEdit: Boolean,
+    ) {
+        try {
             var template = plugin.containerLootManager.loadTemplate(city.id, pos)
             if (template == null) {
                 template = materializeOnRegion(keyLoc, size)
@@ -138,9 +163,13 @@ class ContainerLootListener(private val plugin: BetterEnd) : Listener {
                         plugin.snapshotManager.restore(city)
                     }
                 }
+                val cycle = plugin.cityManager.cycleStart(city.id)
                 val existing = plugin.containerLootManager.loadContents(city.id, pos, player.uniqueId)
-                openVirtual(player, CopyHolder(city.id, pos), size, keyMaterial, plugin.messages.get("loot.copy-title"), existing ?: template)
+                openVirtual(player, CopyHolder(city.id, pos, cycle), size, keyMaterial, plugin.messages.get("loot.copy-title"), existing ?: template)
             }
+        } catch (e: java.sql.SQLException) {
+            // Already logged. Opening anyway would hand out a full chest that may have been looted.
+            player.sendMessage(plugin.messages.get("loot.unavailable"))
         }
     }
 
@@ -148,12 +177,17 @@ class ContainerLootListener(private val plugin: BetterEnd) : Listener {
     fun onContainerClose(event: InventoryCloseEvent) {
         val player = event.player as? Player ?: return
         when (val holder = event.inventory.getHolder(false)) {
-            is CopyHolder -> plugin.containerLootManager.queueSaveContents(
-                holder.cityId, holder.pos, player.uniqueId, snapshot(event.inventory))
+            is CopyHolder -> saveCopy(holder, player, event.inventory)
             is TemplateHolder -> plugin.containerLootManager.queueUpdateTemplate(
                 holder.cityId, holder.pos, snapshot(event.inventory))
             else -> return
         }
+    }
+
+    // Loot that came back while this copy was open is a new one; the old copy must not replace it.
+    private fun saveCopy(holder: CopyHolder, player: Player, inv: Inventory) {
+        if (holder.cycle != plugin.cityManager.cycleStart(holder.cityId)) return
+        plugin.containerLootManager.queueSaveContents(holder.cityId, holder.pos, player.uniqueId, snapshot(inv))
     }
 
     private fun snapshot(inv: Inventory): Array<ItemStack?> = inv.contents.map { it?.clone() }.toTypedArray()
@@ -168,8 +202,7 @@ class ContainerLootListener(private val plugin: BetterEnd) : Listener {
             runCatching {
                 val top = player.openInventory.topInventory
                 when (val holder = top.getHolder(false)) {
-                    is CopyHolder -> plugin.containerLootManager.queueSaveContents(
-                        holder.cityId, holder.pos, player.uniqueId, snapshot(top))
+                    is CopyHolder -> saveCopy(holder, player, top)
                     is TemplateHolder -> plugin.containerLootManager.queueUpdateTemplate(
                         holder.cityId, holder.pos, snapshot(top))
                     else -> return@runCatching
