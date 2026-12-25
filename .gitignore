@@ -22,7 +22,7 @@ database.db
 *.db
 nul
 
-# Saved reference pages (local research material)
+# Saved web pages
 *.html
 *_files/
 

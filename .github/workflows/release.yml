@@ -32,7 +32,16 @@ jobs:
 
       - name: Extract changelog section
         run: |
-          awk '/^## \[/{n++} n==1' CHANGELOG.md > RELEASE_NOTES.md || echo "See CHANGELOG.md" > RELEASE_NOTES.md
+          V="${GITHUB_REF_NAME#v}"
+          awk -v prefix="## [$V]" '
+            index($0, prefix) == 1 && (length($0) == length(prefix) || substr($0, length(prefix) + 1, 1) == " ") { found=1; print; next }
+            found && (index($0, "## ") == 1 || index($0, "[") == 1) { exit }
+            found { print }
+          ' CHANGELOG.md > RELEASE_NOTES.md
+          if ! tail -n +2 RELEASE_NOTES.md | grep -q '[^[:space:]]'; then
+            echo "Error: CHANGELOG.md has no non-empty '## [$V]' section." >&2
+            exit 1
+          fi
 
       # Servers on a 0.5.1 or older "-mc26" or "-mc263" jar have no update track, so they take
       # the first jar of the newest GitHub release. With one jar per release that is this one.
